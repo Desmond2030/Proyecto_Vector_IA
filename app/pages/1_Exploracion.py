@@ -5,7 +5,7 @@ import streamlit as st
 from app.client import ErrorAPI
 from app.datasets import selector_dataset, editor_dataset, filas, galeria_imagenes
 from app.results import descargar, matriz_interactiva
-from app.ui import cabecera, api_activa, COLORES
+from app.ui import cabecera, api_activa, color_pagina
 
 cabecera('explorar', '02', 'Los datos cuentan la historia.', 'Explora distribuciones, compara variables y prepara una copia de tus datos.')
 api = api_activa()
@@ -53,23 +53,23 @@ if frame is not None:
             elif kind == 'Barras':
                 if group and field in numeric:
                     data = frame.groupby(group, dropna=False)[field].sum().reset_index()
-                    chart = alt.Chart(data).mark_bar(color=COLORES['explorar']).encode(x=alt.X(f'{group}:N', title=group), y=alt.Y(f'{field}:Q', title=f'Suma de {field}'), tooltip=[group, field])
+                    chart = alt.Chart(data).mark_bar(color=color_pagina('explorar')).encode(x=alt.X(f'{group}:N', title=group), y=alt.Y(f'{field}:Q', title=f'Suma de {field}'), tooltip=[group, field])
                 else:
                     data = frame[field].value_counts(dropna=False).rename_axis(field).reset_index(name='Cantidad')
-                    chart = alt.Chart(data).mark_bar(color=COLORES['explorar']).encode(x=alt.X(f'{field}:N', sort='-y'), y='Cantidad:Q', tooltip=[field, 'Cantidad'])
+                    chart = alt.Chart(data).mark_bar(color=color_pagina('explorar')).encode(x=alt.X(f'{field}:N', sort='-y'), y='Cantidad:Q', tooltip=[field, 'Cantidad'])
                 st.altair_chart(chart.properties(height=340), width='stretch')
             elif field not in numeric:
                 st.info('Este gráfico necesita una variable numérica.')
             elif kind == 'Histograma':
-                chart = alt.Chart(frame).mark_bar(color=COLORES['explorar']).encode(x=alt.X(f'{field}:Q', bin=True), y=alt.Y('count():Q', title='Frecuencia'), tooltip=['count():Q'])
+                chart = alt.Chart(frame).mark_bar(color=color_pagina('explorar')).encode(x=alt.X(f'{field}:Q', bin=True), y=alt.Y('count():Q', title='Frecuencia'), tooltip=['count():Q'])
                 st.altair_chart(chart.properties(height=340), width='stretch')
             elif kind == 'Cajas':
-                chart = alt.Chart(frame).mark_boxplot(color=COLORES['explorar']).encode(y=alt.Y(f'{field}:Q'))
+                chart = alt.Chart(frame).mark_boxplot(color=color_pagina('explorar')).encode(y=alt.Y(f'{field}:Q'))
                 if group:
                     chart = chart.encode(x=alt.X(f'{group}:N'))
                 st.altair_chart(chart.properties(height=340), width='stretch')
             elif other:
-                chart = alt.Chart(frame).mark_circle(color=COLORES['explorar'], opacity=.55).encode(x=f'{field}:Q', y=f'{other}:Q', tooltip=[field, other])
+                chart = alt.Chart(frame).mark_circle(color=color_pagina('explorar'), opacity=.55).encode(x=f'{field}:Q', y=f'{other}:Q', tooltip=[field, other])
                 st.altair_chart(chart.properties(height=340).interactive(), width='stretch')
             else:
                 st.info('Selecciona una segunda variable.')

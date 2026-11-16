@@ -1,0 +1,6360 @@
+{
+  "resultados": [
+    {
+      "id": "be5f07d8318143838d485c59a6ff5031",
+      "modelo": "cnn",
+      "archivo_modelo": "models/CNN_Models/Img_classify/CNN_Vector_Clasification_9.keras",
+      "identidad": "5758cbc12e7ebef92995c47a23e6c7130430a9087f9d0021ec6bd01499226ff3",
+      "conjunto": "Imágenes / val / hasta 2 por especie",
+      "origen": "Calculada",
+      "fecha": "2026-11-09T23:17:38.877528+00:00",
+      "muestras": 8,
+      "metricas": {
+        "accuracy": 0.75,
+        "precision_macro": 0.875,
+        "recall_macro": 0.75,
+        "f1_macro": 0.75,
+        "f1_ponderado": 0.75
+      },
+      "matriz": [
+        {
+          "Real": "aegypti",
+          "aegypti": 1,
+          "albopictus": 0,
+          "anopheles": 1,
+          "culex": 0
+        },
+        {
+          "Real": "albopictus",
+          "aegypti": 0,
+          "albopictus": 1,
+          "anopheles": 1,
+          "culex": 0
+        },
+        {
+          "Real": "anopheles",
+          "aegypti": 0,
+          "albopictus": 0,
+          "anopheles": 2,
+          "culex": 0
+        },
+        {
+          "Real": "culex",
+          "aegypti": 0,
+          "albopictus": 0,
+          "anopheles": 0,
+          "culex": 2
+        }
+      ],
+      "por_clase": [
+        {
+          "Clase": "aegypti",
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666667,
+          "support": 2
+        },
+        {
+          "Clase": "albopictus",
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666667,
+          "support": 2
+        },
+        {
+          "Clase": "anopheles",
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666667,
+          "support": 2
+        },
+        {
+          "Clase": "culex",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2
+        }
+      ],
+      "predicciones": [
+        {
+          "Clase_real": 0,
+          "Clase_predicha": 2,
+          "Nombre_real": "aegypti",
+          "Nombre_predicho": "anopheles",
+          "Probabilidad_clase_predicha": 0.4158647358,
+          "Acierto": false
+        },
+        {
+          "Clase_real": 0,
+          "Clase_predicha": 0,
+          "Nombre_real": "aegypti",
+          "Nombre_predicho": "aegypti",
+          "Probabilidad_clase_predicha": 0.3153029978,
+          "Acierto": true
+        },
+        {
+          "Clase_real": 1,
+          "Clase_predicha": 2,
+          "Nombre_real": "albopictus",
+          "Nombre_predicho": "anopheles",
+          "Probabilidad_clase_predicha": 0.3535285294,
+          "Acierto": false
+        },
+        {
+          "Clase_real": 1,
+          "Clase_predicha": 1,
+          "Nombre_real": "albopictus",
+          "Nombre_predicho": "albopictus",
+          "Probabilidad_clase_predicha": 0.3666773736,
+          "Acierto": true
+        },
+        {
+          "Clase_real": 2,
+          "Clase_predicha": 2,
+          "Nombre_real": "anopheles",
+          "Nombre_predicho": "anopheles",
+          "Probabilidad_clase_predicha": 0.3882696033,
+          "Acierto": true
+        },
+        {
+          "Clase_real": 2,
+          "Clase_predicha": 2,
+          "Nombre_real": "anopheles",
+          "Nombre_predicho": "anopheles",
+          "Probabilidad_clase_predicha": 0.5307830572,
+          "Acierto": true
+        },
+        {
+          "Clase_real": 3,
+          "Clase_predicha": 3,
+          "Nombre_real": "culex",
+          "Nombre_predicho": "culex",
+          "Probabilidad_clase_predicha": 0.539274931,
+          "Acierto": true
+        },
+        {
+          "Clase_real": 3,
+          "Clase_predicha": 3,
+          "Nombre_real": "culex",
+          "Nombre_predicho": "culex",
+          "Probabilidad_clase_predicha": 0.5047346354,
+          "Acierto": true
+        }
+      ]
+    },
+    {
+      "id": "bdbc4d9cb7fa4883812441ee259930b0",
+      "modelo": "rnn",
+      "archivo_modelo": "models/RNN_Models/checkpoints/GRU_nacional.keras",
+      "identidad": "c76f128c9e90e7b85017d6e7e319aa70a0b8ed04d67bf13a52e536367882892d",
+      "conjunto": "vectoria_dengue_nacional_real.parquet / Costa Rica / últimas 5 ventanas de validación temporal",
+      "origen": "Calculada",
+      "fecha": "2026-11-09T23:17:39.335084+00:00",
+      "muestras": 5,
+      "metricas": {
+        "mae": 210.70601579770442,
+        "rmse": 217.30416309582662,
+        "mae_h1": 250.831766551733,
+        "rmse_h1": 253.2033715170977,
+        "mae_h2": 215.4943814098835,
+        "rmse_h2": 216.91341570431598,
+        "mae_h3": 211.3594548046589,
+        "rmse_h3": 216.40658911097728,
+        "mae_h4": 165.13846042454242,
+        "rmse_h4": 175.75325921394543
+      },
+      "por_horizonte": [
+        {
+          "modelo": "GRU_RNN_Model",
+          "horizonte": "global",
+          "MAE": 210.7060157977,
+          "RMSE": 217.3041630958
+        },
+        {
+          "modelo": "GRU_RNN_Model",
+          "horizonte": "semana_1",
+          "MAE": 250.8317665517,
+          "RMSE": 253.2033715171
+        },
+        {
+          "modelo": "GRU_RNN_Model",
+          "horizonte": "semana_2",
+          "MAE": 215.4943814099,
+          "RMSE": 216.9134157043
+        },
+        {
+          "modelo": "GRU_RNN_Model",
+          "horizonte": "semana_3",
+          "MAE": 211.3594548047,
+          "RMSE": 216.406589111
+        },
+        {
+          "modelo": "GRU_RNN_Model",
+          "horizonte": "semana_4",
+          "MAE": 165.1384604245,
+          "RMSE": 175.7532592139
+        }
+      ],
+      "predicciones": [
+        {
+          "referencia": "2024-10-27",
+          "fecha": "2024-11-03",
+          "horizonte": 1,
+          "real": 494.0,
+          "prediccion": 188.2725334763527
+        },
+        {
+          "referencia": "2024-10-27",
+          "fecha": "2024-11-10",
+          "horizonte": 2,
+          "real": 387.0,
+          "prediccion": 191.69452226161957
+        },
+        {
+          "referencia": "2024-10-27",
+          "fecha": "2024-11-17",
+          "horizonte": 3,
+          "real": 431.0,
+          "prediccion": 173.23904412984848
+        },
+        {
+          "referencia": "2024-10-27",
+          "fecha": "2024-11-24",
+          "horizonte": 4,
+          "real": 402.0,
+          "prediccion": 165.51942551136017
+        },
+        {
+          "referencia": "2024-11-03",
+          "fecha": "2024-11-10",
+          "horizonte": 1,
+          "real": 387.0,
+          "prediccion": 178.96964418888092
+        },
+        {
+          "referencia": "2024-11-03",
+          "fecha": "2024-11-17",
+          "horizonte": 2,
+          "real": 431.0,
+          "prediccion": 177.4962022304535
+        },
+        {
+          "referencia": "2024-11-03",
+          "fecha": "2024-11-24",
+          "horizonte": 3,
+          "real": 402.0,
+          "prediccion": 159.0448021888733
+        },
+        {
+          "referencia": "2024-11-03",
+          "fecha": "2024-12-01",
+          "horizonte": 4,
+          "real": 340.0,
+          "prediccion": 144.3351897597313
+        },
+        {
+          "referencia": "2024-11-10",
+          "fecha": "2024-11-17",
+          "horizonte": 1,
+          "real": 431.0,
+          "prediccion": 172.67748963832855
+        },
+        {
+          "referencia": "2024-11-10",
+          "fecha": "2024-11-24",
+          "horizonte": 2,
+          "real": 402.0,
+          "prediccion": 166.78634238243103
+        },
+        {
+          "referencia": "2024-11-10",
+          "fecha": "2024-12-01",
+          "horizonte": 3,
+          "real": 340.0,
+          "prediccion": 131.4308021068573
+        },
+        {
+          "referencia": "2024-11-10",
+          "fecha": "2024-12-08",
+          "horizonte": 4,
+          "real": 312.0,
+          "prediccion": 113.1337217092514
+        },
+        {
+          "referencia": "2024-11-17",
+          "fecha": "2024-11-24",
+          "horizonte": 1,
+          "real": 402.0,
+          "prediccion": 139.94332218170166
+        },
+        {
+          "referencia": "2024-11-17",
+          "fecha": "2024-12-01",
+          "horizonte": 2,
+          "real": 340.0,
+          "prediccion": 135.45783519744873
+        },
+        {
+          "referencia": "2024-11-17",
+          "fecha": "2024-12-08",
+          "horizonte": 3,
+          "real": 312.0,
+          "prediccion": 89.21475106477737
+        },
+        {
+          "referencia": "2024-11-17",
+          "fecha": "2024-12-15",
+          "horizonte": 4,
+          "real": 197.0,
+          "prediccion": 70.16232223808765
+        },
+        {
+          "referencia": "2024-11-24",
+          "fecha": "2024-12-01",
+          "horizonte": 1,
+          "real": 340.0,
+          "prediccion": 119.97817775607109
+        },
+        {
+          "referencia": "2024-11-24",
+          "fecha": "2024-12-08",
+          "horizonte": 2,
+          "real": 312.0,
+          "prediccion": 123.09319087862968
+        },
+        {
+          "referencia": "2024-11-24",
+          "fecha": "2024-12-15",
+          "horizonte": 3,
+          "real": 197.0,
+          "prediccion": 72.2733264863491
+        },
+        {
+          "referencia": "2024-11-24",
+          "fecha": "2024-12-22",
+          "horizonte": 4,
+          "real": 125.0,
+          "prediccion": 57.157038658857346
+        }
+      ]
+    },
+    {
+      "id": "e898b84105ea40c495060efb7fd7ebe3",
+      "modelo": "ann",
+      "archivo_modelo": "models/ANN_Models/Acciones/checkpoints/ann_acciones.keras",
+      "identidad": "5a1cc2ad5211acd8e64d7afa9bc039d9bc1d33f54ad55f12ea87879c4963c7dd",
+      "conjunto": "Acciones / validación temporal (último 20% de fechas)",
+      "origen": "Calculada",
+      "fecha": "2026-11-16T18:09:08.527835+00:00",
+      "muestras": 415,
+      "metricas": {
+        "accuracy": 0.8746987951807229,
+        "f1_macro": 0.7504736497062431,
+        "precision_macro": 0.8600114261368037,
+        "recall_macro": 0.7020333456379968
+      },
+      "matriz": [
+        {
+          "Real": "monitoreo_normal",
+          "monitoreo_normal": 13,
+          "eliminacion_criaderos": 0,
+          "fumigacion_focalizada": 1,
+          "alerta_sanitaria": 13
+        },
+        {
+          "Real": "eliminacion_criaderos",
+          "monitoreo_normal": 0,
+          "eliminacion_criaderos": 17,
+          "fumigacion_focalizada": 0,
+          "alerta_sanitaria": 13
+        },
+        {
+          "Real": "fumigacion_focalizada",
+          "monitoreo_normal": 1,
+          "eliminacion_criaderos": 0,
+          "fumigacion_focalizada": 35,
+          "alerta_sanitaria": 7
+        },
+        {
+          "Real": "alerta_sanitaria",
+          "monitoreo_normal": 1,
+          "eliminacion_criaderos": 0,
+          "fumigacion_focalizada": 16,
+          "alerta_sanitaria": 298
+        }
+      ],
+      "por_clase": [
+        {
+          "clase": "monitoreo_normal",
+          "precision": 0.8666666667,
+          "recall": 0.4814814815,
+          "f1": 0.619047619,
+          "support": 27
+        },
+        {
+          "clase": "eliminacion_criaderos",
+          "precision": 1.0,
+          "recall": 0.5666666667,
+          "f1": 0.7234042553,
+          "support": 30
+        },
+        {
+          "clase": "fumigacion_focalizada",
+          "precision": 0.6730769231,
+          "recall": 0.8139534884,
+          "f1": 0.7368421053,
+          "support": 43
+        },
+        {
+          "clase": "alerta_sanitaria",
+          "precision": 0.9003021148,
+          "recall": 0.946031746,
+          "f1": 0.9226006192,
+          "support": 315
+        }
+      ],
+      "predicciones": [
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        }
+      ]
+    },
+    {
+      "id": "fef754668346401a9318d2f3afae2031",
+      "modelo": "rnn",
+      "archivo_modelo": "models/RNN_Models/checkpoints/GRU_nacional.keras",
+      "identidad": "422365402a0c3e04c33743c8816f2d788c1641e53804a7cffa17becf8ecc7f01",
+      "conjunto": "vectoria_dengue_nacional_real.parquet / Costa Rica / últimas 86 ventanas de validación temporal",
+      "origen": "Calculada",
+      "fecha": "2026-11-16T18:09:09.016996+00:00",
+      "muestras": 86,
+      "metricas": {
+        "mae": 347.4265515323468,
+        "rmse": 426.7136529738994,
+        "mae_h1": 335.5251762016222,
+        "rmse_h1": 409.4953001792036,
+        "mae_h2": 336.24864043330035,
+        "rmse_h2": 419.2406314298326,
+        "mae_h3": 357.4361686056783,
+        "rmse_h3": 436.0606717768237,
+        "mae_h4": 360.4962208887865,
+        "rmse_h4": 441.2937220903127
+      },
+      "por_horizonte": [
+        {
+          "modelo": "GRU_RNN_Model",
+          "horizonte": "global",
+          "MAE": 347.4265515323,
+          "RMSE": 426.7136529739
+        },
+        {
+          "modelo": "GRU_RNN_Model",
+          "horizonte": "semana_1",
+          "MAE": 335.5251762016,
+          "RMSE": 409.4953001792
+        },
+        {
+          "modelo": "GRU_RNN_Model",
+          "horizonte": "semana_2",
+          "MAE": 336.2486404333,
+          "RMSE": 419.2406314298
+        },
+        {
+          "modelo": "GRU_RNN_Model",
+          "horizonte": "semana_3",
+          "MAE": 357.4361686057,
+          "RMSE": 436.0606717768
+        },
+        {
+          "modelo": "GRU_RNN_Model",
+          "horizonte": "semana_4",
+          "MAE": 360.4962208888,
+          "RMSE": 441.2937220903
+        }
+      ],
+      "predicciones": [
+        {
+          "referencia": "2023-04-09",
+          "fecha": "2023-04-16",
+          "horizonte": 1,
+          "real": 78.0,
+          "prediccion": 83.85464623570442
+        },
+        {
+          "referencia": "2023-04-09",
+          "fecha": "2023-04-23",
+          "horizonte": 2,
+          "real": 76.0,
+          "prediccion": 80.50060844421387
+        },
+        {
+          "referencia": "2023-04-09",
+          "fecha": "2023-04-30",
+          "horizonte": 3,
+          "real": 110.0,
+          "prediccion": 72.77111113071442
+        },
+        {
+          "referencia": "2023-04-09",
+          "fecha": "2023-05-07",
+          "horizonte": 4,
+          "real": 142.0,
+          "prediccion": 90.78251174092293
+        },
+        {
+          "referencia": "2023-04-16",
+          "fecha": "2023-04-23",
+          "horizonte": 1,
+          "real": 76.0,
+          "prediccion": 82.20918837189674
+        },
+        {
+          "referencia": "2023-04-16",
+          "fecha": "2023-04-30",
+          "horizonte": 2,
+          "real": 110.0,
+          "prediccion": 82.84113776683807
+        },
+        {
+          "referencia": "2023-04-16",
+          "fecha": "2023-05-07",
+          "horizonte": 3,
+          "real": 142.0,
+          "prediccion": 52.0824958384037
+        },
+        {
+          "referencia": "2023-04-16",
+          "fecha": "2023-05-14",
+          "horizonte": 4,
+          "real": 105.0,
+          "prediccion": 88.53888490796089
+        },
+        {
+          "referencia": "2023-04-23",
+          "fecha": "2023-04-30",
+          "horizonte": 1,
+          "real": 110.0,
+          "prediccion": 68.60419733822346
+        },
+        {
+          "referencia": "2023-04-23",
+          "fecha": "2023-05-07",
+          "horizonte": 2,
+          "real": 142.0,
+          "prediccion": 93.3175453543663
+        },
+        {
+          "referencia": "2023-04-23",
+          "fecha": "2023-05-14",
+          "horizonte": 3,
+          "real": 105.0,
+          "prediccion": 67.56720672547817
+        },
+        {
+          "referencia": "2023-04-23",
+          "fecha": "2023-05-21",
+          "horizonte": 4,
+          "real": 138.0,
+          "prediccion": 89.17850464582443
+        },
+        {
+          "referencia": "2023-04-30",
+          "fecha": "2023-05-07",
+          "horizonte": 1,
+          "real": 142.0,
+          "prediccion": 83.49966099858284
+        },
+        {
+          "referencia": "2023-04-30",
+          "fecha": "2023-05-14",
+          "horizonte": 2,
+          "real": 105.0,
+          "prediccion": 100.77162435650826
+        },
+        {
+          "referencia": "2023-04-30",
+          "fecha": "2023-05-21",
+          "horizonte": 3,
+          "real": 138.0,
+          "prediccion": 86.00804716348648
+        },
+        {
+          "referencia": "2023-04-30",
+          "fecha": "2023-05-28",
+          "horizonte": 4,
+          "real": 146.0,
+          "prediccion": 108.21840843558311
+        },
+        {
+          "referencia": "2023-05-07",
+          "fecha": "2023-05-14",
+          "horizonte": 1,
+          "real": 105.0,
+          "prediccion": 94.35761293768883
+        },
+        {
+          "referencia": "2023-05-07",
+          "fecha": "2023-05-21",
+          "horizonte": 2,
+          "real": 138.0,
+          "prediccion": 108.78570464253426
+        },
+        {
+          "referencia": "2023-05-07",
+          "fecha": "2023-05-28",
+          "horizonte": 3,
+          "real": 146.0,
+          "prediccion": 93.6822547018528
+        },
+        {
+          "referencia": "2023-05-07",
+          "fecha": "2023-06-04",
+          "horizonte": 4,
+          "real": 149.0,
+          "prediccion": 121.39482825994492
+        },
+        {
+          "referencia": "2023-05-14",
+          "fecha": "2023-05-21",
+          "horizonte": 1,
+          "real": 138.0,
+          "prediccion": 98.74076488614082
+        },
+        {
+          "referencia": "2023-05-14",
+          "fecha": "2023-05-28",
+          "horizonte": 2,
+          "real": 146.0,
+          "prediccion": 116.05269941687584
+        },
+        {
+          "referencia": "2023-05-14",
+          "fecha": "2023-06-04",
+          "horizonte": 3,
+          "real": 149.0,
+          "prediccion": 105.59903049468994
+        },
+        {
+          "referencia": "2023-05-14",
+          "fecha": "2023-06-11",
+          "horizonte": 4,
+          "real": 228.0,
+          "prediccion": 132.06219205260277
+        },
+        {
+          "referencia": "2023-05-21",
+          "fecha": "2023-05-28",
+          "horizonte": 1,
+          "real": 146.0,
+          "prediccion": 115.17086026072502
+        },
+        {
+          "referencia": "2023-05-21",
+          "fecha": "2023-06-04",
+          "horizonte": 2,
+          "real": 149.0,
+          "prediccion": 128.7207418680191
+        },
+        {
+          "referencia": "2023-05-21",
+          "fecha": "2023-06-11",
+          "horizonte": 3,
+          "real": 228.0,
+          "prediccion": 123.82033497095108
+        },
+        {
+          "referencia": "2023-05-21",
+          "fecha": "2023-06-18",
+          "horizonte": 4,
+          "real": 237.0,
+          "prediccion": 152.8464584350586
+        },
+        {
+          "referencia": "2023-05-28",
+          "fecha": "2023-06-04",
+          "horizonte": 1,
+          "real": 149.0,
+          "prediccion": 139.1982536315918
+        },
+        {
+          "referencia": "2023-05-28",
+          "fecha": "2023-06-11",
+          "horizonte": 2,
+          "real": 228.0,
+          "prediccion": 142.26178270578384
+        },
+        {
+          "referencia": "2023-05-28",
+          "fecha": "2023-06-18",
+          "horizonte": 3,
+          "real": 237.0,
+          "prediccion": 148.6197019815445
+        },
+        {
+          "referencia": "2023-05-28",
+          "fecha": "2023-06-25",
+          "horizonte": 4,
+          "real": 306.0,
+          "prediccion": 180.34365141391754
+        },
+        {
+          "referencia": "2023-06-04",
+          "fecha": "2023-06-11",
+          "horizonte": 1,
+          "real": 228.0,
+          "prediccion": 160.94329303503036
+        },
+        {
+          "referencia": "2023-06-04",
+          "fecha": "2023-06-18",
+          "horizonte": 2,
+          "real": 237.0,
+          "prediccion": 168.14846867322922
+        },
+        {
+          "referencia": "2023-06-04",
+          "fecha": "2023-06-25",
+          "horizonte": 3,
+          "real": 306.0,
+          "prediccion": 169.0297042131424
+        },
+        {
+          "referencia": "2023-06-04",
+          "fecha": "2023-07-02",
+          "horizonte": 4,
+          "real": 343.0,
+          "prediccion": 209.20607709884644
+        },
+        {
+          "referencia": "2023-06-11",
+          "fecha": "2023-06-18",
+          "horizonte": 1,
+          "real": 237.0,
+          "prediccion": 174.88644534349442
+        },
+        {
+          "referencia": "2023-06-11",
+          "fecha": "2023-06-25",
+          "horizonte": 2,
+          "real": 306.0,
+          "prediccion": 203.28876823186874
+        },
+        {
+          "referencia": "2023-06-11",
+          "fecha": "2023-07-02",
+          "horizonte": 3,
+          "real": 343.0,
+          "prediccion": 204.12180280685425
+        },
+        {
+          "referencia": "2023-06-11",
+          "fecha": "2023-07-09",
+          "horizonte": 4,
+          "real": 436.0,
+          "prediccion": 228.602769613266
+        },
+        {
+          "referencia": "2023-06-18",
+          "fecha": "2023-06-25",
+          "horizonte": 1,
+          "real": 306.0,
+          "prediccion": 203.21213841438293
+        },
+        {
+          "referencia": "2023-06-18",
+          "fecha": "2023-07-02",
+          "horizonte": 2,
+          "real": 343.0,
+          "prediccion": 228.66737127304077
+        },
+        {
+          "referencia": "2023-06-18",
+          "fecha": "2023-07-09",
+          "horizonte": 3,
+          "real": 436.0,
+          "prediccion": 231.65014827251434
+        },
+        {
+          "referencia": "2023-06-18",
+          "fecha": "2023-07-16",
+          "horizonte": 4,
+          "real": 533.0,
+          "prediccion": 249.57478272914886
+        },
+        {
+          "referencia": "2023-06-25",
+          "fecha": "2023-07-02",
+          "horizonte": 1,
+          "real": 343.0,
+          "prediccion": 235.00202924013138
+        },
+        {
+          "referencia": "2023-06-25",
+          "fecha": "2023-07-09",
+          "horizonte": 2,
+          "real": 436.0,
+          "prediccion": 248.87333649396896
+        },
+        {
+          "referencia": "2023-06-25",
+          "fecha": "2023-07-16",
+          "horizonte": 3,
+          "real": 533.0,
+          "prediccion": 250.49653416872025
+        },
+        {
+          "referencia": "2023-06-25",
+          "fecha": "2023-07-23",
+          "horizonte": 4,
+          "real": 548.0,
+          "prediccion": 268.42557060718536
+        },
+        {
+          "referencia": "2023-07-02",
+          "fecha": "2023-07-09",
+          "horizonte": 1,
+          "real": 436.0,
+          "prediccion": 267.85175240039825
+        },
+        {
+          "referencia": "2023-07-02",
+          "fecha": "2023-07-16",
+          "horizonte": 2,
+          "real": 533.0,
+          "prediccion": 276.14738285541534
+        },
+        {
+          "referencia": "2023-07-02",
+          "fecha": "2023-07-23",
+          "horizonte": 3,
+          "real": 548.0,
+          "prediccion": 285.8651626110077
+        },
+        {
+          "referencia": "2023-07-02",
+          "fecha": "2023-07-30",
+          "horizonte": 4,
+          "real": 787.0,
+          "prediccion": 297.83905375003815
+        },
+        {
+          "referencia": "2023-07-09",
+          "fecha": "2023-07-16",
+          "horizonte": 1,
+          "real": 533.0,
+          "prediccion": 300.19642543792725
+        },
+        {
+          "referencia": "2023-07-09",
+          "fecha": "2023-07-23",
+          "horizonte": 2,
+          "real": 548.0,
+          "prediccion": 312.7044138908386
+        },
+        {
+          "referencia": "2023-07-09",
+          "fecha": "2023-07-30",
+          "horizonte": 3,
+          "real": 787.0,
+          "prediccion": 323.05443012714386
+        },
+        {
+          "referencia": "2023-07-09",
+          "fecha": "2023-08-06",
+          "horizonte": 4,
+          "real": 798.0,
+          "prediccion": 323.3832095861435
+        },
+        {
+          "referencia": "2023-07-16",
+          "fecha": "2023-07-23",
+          "horizonte": 1,
+          "real": 548.0,
+          "prediccion": 338.8171762228012
+        },
+        {
+          "referencia": "2023-07-16",
+          "fecha": "2023-07-30",
+          "horizonte": 2,
+          "real": 787.0,
+          "prediccion": 349.1496728658676
+        },
+        {
+          "referencia": "2023-07-16",
+          "fecha": "2023-08-06",
+          "horizonte": 3,
+          "real": 798.0,
+          "prediccion": 363.69538140296936
+        },
+        {
+          "referencia": "2023-07-16",
+          "fecha": "2023-08-13",
+          "horizonte": 4,
+          "real": 945.0,
+          "prediccion": 350.68468368053436
+        },
+        {
+          "referencia": "2023-07-23",
+          "fecha": "2023-07-30",
+          "horizonte": 1,
+          "real": 787.0,
+          "prediccion": 382.02149426937103
+        },
+        {
+          "referencia": "2023-07-23",
+          "fecha": "2023-08-06",
+          "horizonte": 2,
+          "real": 798.0,
+          "prediccion": 388.50389099121094
+        },
+        {
+          "referencia": "2023-07-23",
+          "fecha": "2023-08-13",
+          "horizonte": 3,
+          "real": 945.0,
+          "prediccion": 381.57973551750183
+        },
+        {
+          "referencia": "2023-07-23",
+          "fecha": "2023-08-20",
+          "horizonte": 4,
+          "real": 999.0000000000001,
+          "prediccion": 373.0903000831604
+        },
+        {
+          "referencia": "2023-07-30",
+          "fecha": "2023-08-06",
+          "horizonte": 1,
+          "real": 798.0,
+          "prediccion": 410.9087418317795
+        },
+        {
+          "referencia": "2023-07-30",
+          "fecha": "2023-08-13",
+          "horizonte": 2,
+          "real": 945.0,
+          "prediccion": 413.0217225551605
+        },
+        {
+          "referencia": "2023-07-30",
+          "fecha": "2023-08-20",
+          "horizonte": 3,
+          "real": 999.0000000000001,
+          "prediccion": 408.18036699295044
+        },
+        {
+          "referencia": "2023-07-30",
+          "fecha": "2023-08-27",
+          "horizonte": 4,
+          "real": 1097.0,
+          "prediccion": 398.59055387973785
+        },
+        {
+          "referencia": "2023-08-06",
+          "fecha": "2023-08-13",
+          "horizonte": 1,
+          "real": 945.0,
+          "prediccion": 443.9968639612198
+        },
+        {
+          "referencia": "2023-08-06",
+          "fecha": "2023-08-20",
+          "horizonte": 2,
+          "real": 999.0000000000001,
+          "prediccion": 440.9223961830139
+        },
+        {
+          "referencia": "2023-08-06",
+          "fecha": "2023-08-27",
+          "horizonte": 3,
+          "real": 1097.0,
+          "prediccion": 423.0499966144562
+        },
+        {
+          "referencia": "2023-08-06",
+          "fecha": "2023-09-03",
+          "horizonte": 4,
+          "real": 1174.0,
+          "prediccion": 424.74665880203247
+        },
+        {
+          "referencia": "2023-08-13",
+          "fecha": "2023-08-20",
+          "horizonte": 1,
+          "real": 999.0000000000001,
+          "prediccion": 477.20830047130585
+        },
+        {
+          "referencia": "2023-08-13",
+          "fecha": "2023-08-27",
+          "horizonte": 2,
+          "real": 1097.0,
+          "prediccion": 477.6818594932556
+        },
+        {
+          "referencia": "2023-08-13",
+          "fecha": "2023-09-03",
+          "horizonte": 3,
+          "real": 1174.0,
+          "prediccion": 464.56000804901123
+        },
+        {
+          "referencia": "2023-08-13",
+          "fecha": "2023-09-10",
+          "horizonte": 4,
+          "real": 976.0,
+          "prediccion": 463.4774738550186
+        },
+        {
+          "referencia": "2023-08-20",
+          "fecha": "2023-08-27",
+          "horizonte": 1,
+          "real": 1097.0,
+          "prediccion": 504.366437792778
+        },
+        {
+          "referencia": "2023-08-20",
+          "fecha": "2023-09-03",
+          "horizonte": 2,
+          "real": 1174.0,
+          "prediccion": 509.2035827636719
+        },
+        {
+          "referencia": "2023-08-20",
+          "fecha": "2023-09-10",
+          "horizonte": 3,
+          "real": 976.0,
+          "prediccion": 487.584463596344
+        },
+        {
+          "referencia": "2023-08-20",
+          "fecha": "2023-09-17",
+          "horizonte": 4,
+          "real": 1171.0,
+          "prediccion": 499.571545958519
+        },
+        {
+          "referencia": "2023-08-27",
+          "fecha": "2023-09-03",
+          "horizonte": 1,
+          "real": 1174.0,
+          "prediccion": 534.1284577846527
+        },
+        {
+          "referencia": "2023-08-27",
+          "fecha": "2023-09-10",
+          "horizonte": 2,
+          "real": 976.0,
+          "prediccion": 533.9811165332794
+        },
+        {
+          "referencia": "2023-08-27",
+          "fecha": "2023-09-17",
+          "horizonte": 3,
+          "real": 1171.0,
+          "prediccion": 516.0178506374359
+        },
+        {
+          "referencia": "2023-08-27",
+          "fecha": "2023-09-24",
+          "horizonte": 4,
+          "real": 1217.0,
+          "prediccion": 531.3042404651642
+        },
+        {
+          "referencia": "2023-09-03",
+          "fecha": "2023-09-10",
+          "horizonte": 1,
+          "real": 976.0,
+          "prediccion": 558.8727190494537
+        },
+        {
+          "referencia": "2023-09-03",
+          "fecha": "2023-09-17",
+          "horizonte": 2,
+          "real": 1171.0,
+          "prediccion": 553.7281420230865
+        },
+        {
+          "referencia": "2023-09-03",
+          "fecha": "2023-09-24",
+          "horizonte": 3,
+          "real": 1217.0,
+          "prediccion": 533.5661818981171
+        },
+        {
+          "referencia": "2023-09-03",
+          "fecha": "2023-10-01",
+          "horizonte": 4,
+          "real": 1539.0,
+          "prediccion": 550.9409072399139
+        },
+        {
+          "referencia": "2023-09-10",
+          "fecha": "2023-09-17",
+          "horizonte": 1,
+          "real": 1171.0,
+          "prediccion": 597.1320950984955
+        },
+        {
+          "referencia": "2023-09-10",
+          "fecha": "2023-09-24",
+          "horizonte": 2,
+          "real": 1217.0,
+          "prediccion": 599.6199362277985
+        },
+        {
+          "referencia": "2023-09-10",
+          "fecha": "2023-10-01",
+          "horizonte": 3,
+          "real": 1539.0,
+          "prediccion": 582.3966155052185
+        },
+        {
+          "referencia": "2023-09-10",
+          "fecha": "2023-10-08",
+          "horizonte": 4,
+          "real": 1486.0,
+          "prediccion": 600.8063218593597
+        },
+        {
+          "referencia": "2023-09-17",
+          "fecha": "2023-09-24",
+          "horizonte": 1,
+          "real": 1217.0,
+          "prediccion": 646.7581243515015
+        },
+        {
+          "referencia": "2023-09-17",
+          "fecha": "2023-10-01",
+          "horizonte": 2,
+          "real": 1539.0,
+          "prediccion": 644.5098452568054
+        },
+        {
+          "referencia": "2023-09-17",
+          "fecha": "2023-10-08",
+          "horizonte": 3,
+          "real": 1486.0,
+          "prediccion": 630.9371366500854
+        },
+        {
+          "referencia": "2023-09-17",
+          "fecha": "2023-10-15",
+          "horizonte": 4,
+          "real": 1526.0,
+          "prediccion": 653.1798355579376
+        },
+        {
+          "referencia": "2023-09-24",
+          "fecha": "2023-10-01",
+          "horizonte": 1,
+          "real": 1539.0,
+          "prediccion": 742.5819959640503
+        },
+        {
+          "referencia": "2023-09-24",
+          "fecha": "2023-10-08",
+          "horizonte": 2,
+          "real": 1486.0,
+          "prediccion": 710.2571980953217
+        },
+        {
+          "referencia": "2023-09-24",
+          "fecha": "2023-10-15",
+          "horizonte": 3,
+          "real": 1526.0,
+          "prediccion": 709.7809596061707
+        },
+        {
+          "referencia": "2023-09-24",
+          "fecha": "2023-10-22",
+          "horizonte": 4,
+          "real": 1402.0,
+          "prediccion": 738.3841836452484
+        },
+        {
+          "referencia": "2023-10-01",
+          "fecha": "2023-10-08",
+          "horizonte": 1,
+          "real": 1486.0,
+          "prediccion": 797.4460008144379
+        },
+        {
+          "referencia": "2023-10-01",
+          "fecha": "2023-10-15",
+          "horizonte": 2,
+          "real": 1526.0,
+          "prediccion": 762.0007131099701
+        },
+        {
+          "referencia": "2023-10-01",
+          "fecha": "2023-10-22",
+          "horizonte": 3,
+          "real": 1402.0,
+          "prediccion": 763.3865571022034
+        },
+        {
+          "referencia": "2023-10-01",
+          "fecha": "2023-10-29",
+          "horizonte": 4,
+          "real": 1471.0,
+          "prediccion": 796.5597155094147
+        },
+        {
+          "referencia": "2023-10-08",
+          "fecha": "2023-10-15",
+          "horizonte": 1,
+          "real": 1526.0,
+          "prediccion": 798.4261558055878
+        },
+        {
+          "referencia": "2023-10-08",
+          "fecha": "2023-10-22",
+          "horizonte": 2,
+          "real": 1402.0,
+          "prediccion": 775.4552896022797
+        },
+        {
+          "referencia": "2023-10-08",
+          "fecha": "2023-10-29",
+          "horizonte": 3,
+          "real": 1471.0,
+          "prediccion": 765.8024942874908
+        },
+        {
+          "referencia": "2023-10-08",
+          "fecha": "2023-11-05",
+          "horizonte": 4,
+          "real": 1647.0,
+          "prediccion": 815.8061811923981
+        },
+        {
+          "referencia": "2023-10-15",
+          "fecha": "2023-10-22",
+          "horizonte": 1,
+          "real": 1402.0,
+          "prediccion": 808.8223707675934
+        },
+        {
+          "referencia": "2023-10-15",
+          "fecha": "2023-10-29",
+          "horizonte": 2,
+          "real": 1471.0,
+          "prediccion": 793.3284547328949
+        },
+        {
+          "referencia": "2023-10-15",
+          "fecha": "2023-11-05",
+          "horizonte": 3,
+          "real": 1647.0,
+          "prediccion": 772.1200890541077
+        },
+        {
+          "referencia": "2023-10-15",
+          "fecha": "2023-11-12",
+          "horizonte": 4,
+          "real": 1749.0,
+          "prediccion": 839.9684386253357
+        },
+        {
+          "referencia": "2023-10-22",
+          "fecha": "2023-10-29",
+          "horizonte": 1,
+          "real": 1471.0,
+          "prediccion": 861.257306098938
+        },
+        {
+          "referencia": "2023-10-22",
+          "fecha": "2023-11-05",
+          "horizonte": 2,
+          "real": 1647.0,
+          "prediccion": 830.2452704906464
+        },
+        {
+          "referencia": "2023-10-22",
+          "fecha": "2023-11-12",
+          "horizonte": 3,
+          "real": 1749.0,
+          "prediccion": 807.75182056427
+        },
+        {
+          "referencia": "2023-10-22",
+          "fecha": "2023-11-19",
+          "horizonte": 4,
+          "real": 1520.0,
+          "prediccion": 872.524730682373
+        },
+        {
+          "referencia": "2023-10-29",
+          "fecha": "2023-11-05",
+          "horizonte": 1,
+          "real": 1647.0,
+          "prediccion": 966.8931510448456
+        },
+        {
+          "referencia": "2023-10-29",
+          "fecha": "2023-11-12",
+          "horizonte": 2,
+          "real": 1749.0,
+          "prediccion": 893.8758442401886
+        },
+        {
+          "referencia": "2023-10-29",
+          "fecha": "2023-11-19",
+          "horizonte": 3,
+          "real": 1520.0,
+          "prediccion": 860.063618183136
+        },
+        {
+          "referencia": "2023-10-29",
+          "fecha": "2023-11-26",
+          "horizonte": 4,
+          "real": 1473.0,
+          "prediccion": 927.695549249649
+        },
+        {
+          "referencia": "2023-11-05",
+          "fecha": "2023-11-12",
+          "horizonte": 1,
+          "real": 1749.0,
+          "prediccion": 1022.7436709403992
+        },
+        {
+          "referencia": "2023-11-05",
+          "fecha": "2023-11-19",
+          "horizonte": 2,
+          "real": 1520.0,
+          "prediccion": 922.1307375431061
+        },
+        {
+          "referencia": "2023-11-05",
+          "fecha": "2023-11-26",
+          "horizonte": 3,
+          "real": 1473.0,
+          "prediccion": 884.3737468719482
+        },
+        {
+          "referencia": "2023-11-05",
+          "fecha": "2023-12-03",
+          "horizonte": 4,
+          "real": 1388.0,
+          "prediccion": 942.47119140625
+        },
+        {
+          "referencia": "2023-11-12",
+          "fecha": "2023-11-19",
+          "horizonte": 1,
+          "real": 1520.0,
+          "prediccion": 1049.0456743240356
+        },
+        {
+          "referencia": "2023-11-12",
+          "fecha": "2023-11-26",
+          "horizonte": 2,
+          "real": 1473.0,
+          "prediccion": 952.4163136482239
+        },
+        {
+          "referencia": "2023-11-12",
+          "fecha": "2023-12-03",
+          "horizonte": 3,
+          "real": 1388.0,
+          "prediccion": 924.1921017169952
+        },
+        {
+          "referencia": "2023-11-12",
+          "fecha": "2023-12-10",
+          "horizonte": 4,
+          "real": 1057.0,
+          "prediccion": 962.0997903347015
+        },
+        {
+          "referencia": "2023-11-19",
+          "fecha": "2023-11-26",
+          "horizonte": 1,
+          "real": 1473.0,
+          "prediccion": 1062.348316192627
+        },
+        {
+          "referencia": "2023-11-19",
+          "fecha": "2023-12-03",
+          "horizonte": 2,
+          "real": 1388.0,
+          "prediccion": 960.7297875881195
+        },
+        {
+          "referencia": "2023-11-19",
+          "fecha": "2023-12-10",
+          "horizonte": 3,
+          "real": 1057.0,
+          "prediccion": 942.5312585830688
+        },
+        {
+          "referencia": "2023-11-19",
+          "fecha": "2023-12-17",
+          "horizonte": 4,
+          "real": 541.0,
+          "prediccion": 965.1858298778534
+        },
+        {
+          "referencia": "2023-11-26",
+          "fecha": "2023-12-03",
+          "horizonte": 1,
+          "real": 1388.0,
+          "prediccion": 1069.4773478507996
+        },
+        {
+          "referencia": "2023-11-26",
+          "fecha": "2023-12-10",
+          "horizonte": 2,
+          "real": 1057.0,
+          "prediccion": 955.5652470588684
+        },
+        {
+          "referencia": "2023-11-26",
+          "fecha": "2023-12-17",
+          "horizonte": 3,
+          "real": 541.0,
+          "prediccion": 933.2777333259583
+        },
+        {
+          "referencia": "2023-11-26",
+          "fecha": "2023-12-24",
+          "horizonte": 4,
+          "real": 276.0,
+          "prediccion": 949.92240691185
+        },
+        {
+          "referencia": "2023-12-03",
+          "fecha": "2023-12-10",
+          "horizonte": 1,
+          "real": 1057.0,
+          "prediccion": 1100.7559757232666
+        },
+        {
+          "referencia": "2023-12-03",
+          "fecha": "2023-12-17",
+          "horizonte": 2,
+          "real": 541.0,
+          "prediccion": 955.886312007904
+        },
+        {
+          "referencia": "2023-12-03",
+          "fecha": "2023-12-24",
+          "horizonte": 3,
+          "real": 276.0,
+          "prediccion": 931.7534403800964
+        },
+        {
+          "referencia": "2023-12-03",
+          "fecha": "2023-12-31",
+          "horizonte": 4,
+          "real": 916.0,
+          "prediccion": 940.6031022071838
+        },
+        {
+          "referencia": "2023-12-10",
+          "fecha": "2023-12-17",
+          "horizonte": 1,
+          "real": 541.0,
+          "prediccion": 1105.2025957107544
+        },
+        {
+          "referencia": "2023-12-10",
+          "fecha": "2023-12-24",
+          "horizonte": 2,
+          "real": 276.0,
+          "prediccion": 956.3604893684387
+        },
+        {
+          "referencia": "2023-12-10",
+          "fecha": "2023-12-31",
+          "horizonte": 3,
+          "real": 916.0,
+          "prediccion": 941.7138738632202
+        },
+        {
+          "referencia": "2023-12-10",
+          "fecha": "2024-01-07",
+          "horizonte": 4,
+          "real": 736.0,
+          "prediccion": 931.8662724494934
+        },
+        {
+          "referencia": "2023-12-17",
+          "fecha": "2023-12-24",
+          "horizonte": 1,
+          "real": 276.0,
+          "prediccion": 1104.745849609375
+        },
+        {
+          "referencia": "2023-12-17",
+          "fecha": "2023-12-31",
+          "horizonte": 2,
+          "real": 916.0,
+          "prediccion": 939.9924192428589
+        },
+        {
+          "referencia": "2023-12-17",
+          "fecha": "2024-01-07",
+          "horizonte": 3,
+          "real": 736.0,
+          "prediccion": 903.3317723274231
+        },
+        {
+          "referencia": "2023-12-17",
+          "fecha": "2024-01-14",
+          "horizonte": 4,
+          "real": 641.0,
+          "prediccion": 907.5679216384888
+        },
+        {
+          "referencia": "2023-12-24",
+          "fecha": "2023-12-31",
+          "horizonte": 1,
+          "real": 916.0,
+          "prediccion": 1077.863079071045
+        },
+        {
+          "referencia": "2023-12-24",
+          "fecha": "2024-01-07",
+          "horizonte": 2,
+          "real": 736.0,
+          "prediccion": 912.9747331142426
+        },
+        {
+          "referencia": "2023-12-24",
+          "fecha": "2024-01-14",
+          "horizonte": 3,
+          "real": 641.0,
+          "prediccion": 881.3902926445007
+        },
+        {
+          "referencia": "2023-12-24",
+          "fecha": "2024-01-21",
+          "horizonte": 4,
+          "real": 631.0,
+          "prediccion": 900.4333543777466
+        },
+        {
+          "referencia": "2023-12-31",
+          "fecha": "2024-01-07",
+          "horizonte": 1,
+          "real": 736.0,
+          "prediccion": 1065.1056351661682
+        },
+        {
+          "referencia": "2023-12-31",
+          "fecha": "2024-01-14",
+          "horizonte": 2,
+          "real": 641.0,
+          "prediccion": 896.8890964984894
+        },
+        {
+          "referencia": "2023-12-31",
+          "fecha": "2024-01-21",
+          "horizonte": 3,
+          "real": 631.0,
+          "prediccion": 845.8115615844727
+        },
+        {
+          "referencia": "2023-12-31",
+          "fecha": "2024-01-28",
+          "horizonte": 4,
+          "real": 568.0,
+          "prediccion": 874.186765909195
+        },
+        {
+          "referencia": "2024-01-07",
+          "fecha": "2024-01-14",
+          "horizonte": 1,
+          "real": 641.0,
+          "prediccion": 1039.8359627723694
+        },
+        {
+          "referencia": "2024-01-07",
+          "fecha": "2024-01-21",
+          "horizonte": 2,
+          "real": 631.0,
+          "prediccion": 863.1990659236908
+        },
+        {
+          "referencia": "2024-01-07",
+          "fecha": "2024-01-28",
+          "horizonte": 3,
+          "real": 568.0,
+          "prediccion": 832.9375755786896
+        },
+        {
+          "referencia": "2024-01-07",
+          "fecha": "2024-02-04",
+          "horizonte": 4,
+          "real": 472.0,
+          "prediccion": 858.2727329730988
+        },
+        {
+          "referencia": "2024-01-14",
+          "fecha": "2024-01-21",
+          "horizonte": 1,
+          "real": 631.0,
+          "prediccion": 1024.0935335159302
+        },
+        {
+          "referencia": "2024-01-14",
+          "fecha": "2024-01-28",
+          "horizonte": 2,
+          "real": 568.0,
+          "prediccion": 838.7063801288605
+        },
+        {
+          "referencia": "2024-01-14",
+          "fecha": "2024-02-04",
+          "horizonte": 3,
+          "real": 472.0,
+          "prediccion": 796.170515537262
+        },
+        {
+          "referencia": "2024-01-14",
+          "fecha": "2024-02-11",
+          "horizonte": 4,
+          "real": 421.0,
+          "prediccion": 829.8401703834534
+        },
+        {
+          "referencia": "2024-01-21",
+          "fecha": "2024-01-28",
+          "horizonte": 1,
+          "real": 568.0,
+          "prediccion": 973.3109755516052
+        },
+        {
+          "referencia": "2024-01-21",
+          "fecha": "2024-02-04",
+          "horizonte": 2,
+          "real": 472.0,
+          "prediccion": 793.5237319469452
+        },
+        {
+          "referencia": "2024-01-21",
+          "fecha": "2024-02-11",
+          "horizonte": 3,
+          "real": 421.0,
+          "prediccion": 779.1817512512207
+        },
+        {
+          "referencia": "2024-01-21",
+          "fecha": "2024-02-18",
+          "horizonte": 4,
+          "real": 401.0,
+          "prediccion": 805.6300358772278
+        },
+        {
+          "referencia": "2024-01-28",
+          "fecha": "2024-02-04",
+          "horizonte": 1,
+          "real": 472.0,
+          "prediccion": 907.9187257289886
+        },
+        {
+          "referencia": "2024-01-28",
+          "fecha": "2024-02-11",
+          "horizonte": 2,
+          "real": 421.0,
+          "prediccion": 756.1862103939056
+        },
+        {
+          "referencia": "2024-01-28",
+          "fecha": "2024-02-18",
+          "horizonte": 3,
+          "real": 401.0,
+          "prediccion": 730.496303319931
+        },
+        {
+          "referencia": "2024-01-28",
+          "fecha": "2024-02-25",
+          "horizonte": 4,
+          "real": 340.0,
+          "prediccion": 767.7363040447235
+        },
+        {
+          "referencia": "2024-02-04",
+          "fecha": "2024-02-11",
+          "horizonte": 1,
+          "real": 421.0,
+          "prediccion": 845.1667816638947
+        },
+        {
+          "referencia": "2024-02-04",
+          "fecha": "2024-02-18",
+          "horizonte": 2,
+          "real": 401.0,
+          "prediccion": 722.7687199115753
+        },
+        {
+          "referencia": "2024-02-04",
+          "fecha": "2024-02-25",
+          "horizonte": 3,
+          "real": 340.0,
+          "prediccion": 698.6460361480713
+        },
+        {
+          "referencia": "2024-02-04",
+          "fecha": "2024-03-03",
+          "horizonte": 4,
+          "real": 289.0,
+          "prediccion": 736.3762321472168
+        },
+        {
+          "referencia": "2024-02-11",
+          "fecha": "2024-02-18",
+          "horizonte": 1,
+          "real": 401.0,
+          "prediccion": 776.4655959606171
+        },
+        {
+          "referencia": "2024-02-11",
+          "fecha": "2024-02-25",
+          "horizonte": 2,
+          "real": 340.0,
+          "prediccion": 666.8262147903442
+        },
+        {
+          "referencia": "2024-02-11",
+          "fecha": "2024-03-03",
+          "horizonte": 3,
+          "real": 289.0,
+          "prediccion": 644.7571806907654
+        },
+        {
+          "referencia": "2024-02-11",
+          "fecha": "2024-03-10",
+          "horizonte": 4,
+          "real": 256.0,
+          "prediccion": 686.6681110858917
+        },
+        {
+          "referencia": "2024-02-18",
+          "fecha": "2024-02-25",
+          "horizonte": 1,
+          "real": 340.0,
+          "prediccion": 738.2789483070374
+        },
+        {
+          "referencia": "2024-02-18",
+          "fecha": "2024-03-03",
+          "horizonte": 2,
+          "real": 289.0,
+          "prediccion": 631.0913679599762
+        },
+        {
+          "referencia": "2024-02-18",
+          "fecha": "2024-03-10",
+          "horizonte": 3,
+          "real": 256.0,
+          "prediccion": 615.4044713973999
+        },
+        {
+          "referencia": "2024-02-18",
+          "fecha": "2024-03-17",
+          "horizonte": 4,
+          "real": 238.0,
+          "prediccion": 651.9188370704651
+        },
+        {
+          "referencia": "2024-02-25",
+          "fecha": "2024-03-03",
+          "horizonte": 1,
+          "real": 289.0,
+          "prediccion": 688.5056366920471
+        },
+        {
+          "referencia": "2024-02-25",
+          "fecha": "2024-03-10",
+          "horizonte": 2,
+          "real": 256.0,
+          "prediccion": 596.8333492279053
+        },
+        {
+          "referencia": "2024-02-25",
+          "fecha": "2024-03-17",
+          "horizonte": 3,
+          "real": 238.0,
+          "prediccion": 575.5338816642761
+        },
+        {
+          "referencia": "2024-02-25",
+          "fecha": "2024-03-24",
+          "horizonte": 4,
+          "real": 178.0,
+          "prediccion": 618.9437825679779
+        },
+        {
+          "referencia": "2024-03-03",
+          "fecha": "2024-03-10",
+          "horizonte": 1,
+          "real": 256.0,
+          "prediccion": 668.1708362102509
+        },
+        {
+          "referencia": "2024-03-03",
+          "fecha": "2024-03-17",
+          "horizonte": 2,
+          "real": 238.0,
+          "prediccion": 571.2306573390961
+        },
+        {
+          "referencia": "2024-03-03",
+          "fecha": "2024-03-24",
+          "horizonte": 3,
+          "real": 178.0,
+          "prediccion": 564.0207705497742
+        },
+        {
+          "referencia": "2024-03-03",
+          "fecha": "2024-03-31",
+          "horizonte": 4,
+          "real": 247.0,
+          "prediccion": 610.8779385089874
+        },
+        {
+          "referencia": "2024-03-10",
+          "fecha": "2024-03-17",
+          "horizonte": 1,
+          "real": 238.0,
+          "prediccion": 563.6192038059235
+        },
+        {
+          "referencia": "2024-03-10",
+          "fecha": "2024-03-24",
+          "horizonte": 2,
+          "real": 178.0,
+          "prediccion": 485.70447874069214
+        },
+        {
+          "referencia": "2024-03-10",
+          "fecha": "2024-03-31",
+          "horizonte": 3,
+          "real": 247.0,
+          "prediccion": 497.6449501514435
+        },
+        {
+          "referencia": "2024-03-10",
+          "fecha": "2024-04-07",
+          "horizonte": 4,
+          "real": 216.0,
+          "prediccion": 533.0492508411407
+        },
+        {
+          "referencia": "2024-03-17",
+          "fecha": "2024-03-24",
+          "horizonte": 1,
+          "real": 178.0,
+          "prediccion": 462.32062125205994
+        },
+        {
+          "referencia": "2024-03-17",
+          "fecha": "2024-03-31",
+          "horizonte": 2,
+          "real": 247.0,
+          "prediccion": 421.1824668645859
+        },
+        {
+          "referencia": "2024-03-17",
+          "fecha": "2024-04-07",
+          "horizonte": 3,
+          "real": 216.0,
+          "prediccion": 436.5571024417877
+        },
+        {
+          "referencia": "2024-03-17",
+          "fecha": "2024-04-14",
+          "horizonte": 4,
+          "real": 214.0,
+          "prediccion": 467.8033117055893
+        },
+        {
+          "referencia": "2024-03-24",
+          "fecha": "2024-03-31",
+          "horizonte": 1,
+          "real": 247.0,
+          "prediccion": 410.29034435749054
+        },
+        {
+          "referencia": "2024-03-24",
+          "fecha": "2024-04-07",
+          "horizonte": 2,
+          "real": 216.0,
+          "prediccion": 387.13100266456604
+        },
+        {
+          "referencia": "2024-03-24",
+          "fecha": "2024-04-14",
+          "horizonte": 3,
+          "real": 214.0,
+          "prediccion": 399.52618849277496
+        },
+        {
+          "referencia": "2024-03-24",
+          "fecha": "2024-04-21",
+          "horizonte": 4,
+          "real": 216.0,
+          "prediccion": 442.36721789836884
+        },
+        {
+          "referencia": "2024-03-31",
+          "fecha": "2024-04-07",
+          "horizonte": 1,
+          "real": 216.0,
+          "prediccion": 351.3013733625412
+        },
+        {
+          "referencia": "2024-03-31",
+          "fecha": "2024-04-14",
+          "horizonte": 2,
+          "real": 214.0,
+          "prediccion": 346.7665665149689
+        },
+        {
+          "referencia": "2024-03-31",
+          "fecha": "2024-04-21",
+          "horizonte": 3,
+          "real": 216.0,
+          "prediccion": 365.91262578964233
+        },
+        {
+          "referencia": "2024-03-31",
+          "fecha": "2024-04-28",
+          "horizonte": 4,
+          "real": 223.0,
+          "prediccion": 391.38732159137726
+        },
+        {
+          "referencia": "2024-04-07",
+          "fecha": "2024-04-14",
+          "horizonte": 1,
+          "real": 214.0,
+          "prediccion": 310.42654287815094
+        },
+        {
+          "referencia": "2024-04-07",
+          "fecha": "2024-04-21",
+          "horizonte": 2,
+          "real": 216.0,
+          "prediccion": 313.4793688058853
+        },
+        {
+          "referencia": "2024-04-07",
+          "fecha": "2024-04-28",
+          "horizonte": 3,
+          "real": 223.0,
+          "prediccion": 357.253235578537
+        },
+        {
+          "referencia": "2024-04-07",
+          "fecha": "2024-05-05",
+          "horizonte": 4,
+          "real": 285.0,
+          "prediccion": 366.48585510253906
+        },
+        {
+          "referencia": "2024-04-14",
+          "fecha": "2024-04-21",
+          "horizonte": 1,
+          "real": 216.0,
+          "prediccion": 319.4536678791046
+        },
+        {
+          "referencia": "2024-04-14",
+          "fecha": "2024-04-28",
+          "horizonte": 2,
+          "real": 223.0,
+          "prediccion": 320.1961158514023
+        },
+        {
+          "referencia": "2024-04-14",
+          "fecha": "2024-05-05",
+          "horizonte": 3,
+          "real": 285.0,
+          "prediccion": 356.7892460823059
+        },
+        {
+          "referencia": "2024-04-14",
+          "fecha": "2024-05-12",
+          "horizonte": 4,
+          "real": 280.0,
+          "prediccion": 374.66488456726074
+        },
+        {
+          "referencia": "2024-04-21",
+          "fecha": "2024-04-28",
+          "horizonte": 1,
+          "real": 223.0,
+          "prediccion": 358.48181545734406
+        },
+        {
+          "referencia": "2024-04-21",
+          "fecha": "2024-05-05",
+          "horizonte": 2,
+          "real": 285.0,
+          "prediccion": 351.7382148504257
+        },
+        {
+          "referencia": "2024-04-21",
+          "fecha": "2024-05-12",
+          "horizonte": 3,
+          "real": 280.0,
+          "prediccion": 401.86436223983765
+        },
+        {
+          "referencia": "2024-04-21",
+          "fecha": "2024-05-19",
+          "horizonte": 4,
+          "real": 368.0,
+          "prediccion": 430.4293965101242
+        },
+        {
+          "referencia": "2024-04-28",
+          "fecha": "2024-05-05",
+          "horizonte": 1,
+          "real": 285.0,
+          "prediccion": 415.2291029691696
+        },
+        {
+          "referencia": "2024-04-28",
+          "fecha": "2024-05-12",
+          "horizonte": 2,
+          "real": 280.0,
+          "prediccion": 405.4172179698944
+        },
+        {
+          "referencia": "2024-04-28",
+          "fecha": "2024-05-19",
+          "horizonte": 3,
+          "real": 368.0,
+          "prediccion": 465.36608600616455
+        },
+        {
+          "referencia": "2024-04-28",
+          "fecha": "2024-05-26",
+          "horizonte": 4,
+          "real": 489.0,
+          "prediccion": 500.2636435031891
+        },
+        {
+          "referencia": "2024-05-05",
+          "fecha": "2024-05-12",
+          "horizonte": 1,
+          "real": 280.0,
+          "prediccion": 445.9054101705551
+        },
+        {
+          "referencia": "2024-05-05",
+          "fecha": "2024-05-19",
+          "horizonte": 2,
+          "real": 368.0,
+          "prediccion": 438.82404947280884
+        },
+        {
+          "referencia": "2024-05-05",
+          "fecha": "2024-05-26",
+          "horizonte": 3,
+          "real": 489.0,
+          "prediccion": 509.21406507492065
+        },
+        {
+          "referencia": "2024-05-05",
+          "fecha": "2024-06-02",
+          "horizonte": 4,
+          "real": 636.0,
+          "prediccion": 550.5565361976624
+        },
+        {
+          "referencia": "2024-05-12",
+          "fecha": "2024-05-19",
+          "horizonte": 1,
+          "real": 368.0,
+          "prediccion": 499.70557820796967
+        },
+        {
+          "referencia": "2024-05-12",
+          "fecha": "2024-05-26",
+          "horizonte": 2,
+          "real": 489.0,
+          "prediccion": 484.7397527694702
+        },
+        {
+          "referencia": "2024-05-12",
+          "fecha": "2024-06-02",
+          "horizonte": 3,
+          "real": 636.0,
+          "prediccion": 541.1857621669769
+        },
+        {
+          "referencia": "2024-05-12",
+          "fecha": "2024-06-09",
+          "horizonte": 4,
+          "real": 648.0,
+          "prediccion": 619.7632873058319
+        },
+        {
+          "referencia": "2024-05-19",
+          "fecha": "2024-05-26",
+          "horizonte": 1,
+          "real": 489.0,
+          "prediccion": 523.2445797920227
+        },
+        {
+          "referencia": "2024-05-19",
+          "fecha": "2024-06-02",
+          "horizonte": 2,
+          "real": 636.0,
+          "prediccion": 532.2027158737183
+        },
+        {
+          "referencia": "2024-05-19",
+          "fecha": "2024-06-09",
+          "horizonte": 3,
+          "real": 648.0,
+          "prediccion": 585.5673379898071
+        },
+        {
+          "referencia": "2024-05-19",
+          "fecha": "2024-06-16",
+          "horizonte": 4,
+          "real": 790.0,
+          "prediccion": 655.9995772838593
+        },
+        {
+          "referencia": "2024-05-26",
+          "fecha": "2024-06-02",
+          "horizonte": 1,
+          "real": 636.0,
+          "prediccion": 595.6517925262451
+        },
+        {
+          "referencia": "2024-05-26",
+          "fecha": "2024-06-09",
+          "horizonte": 2,
+          "real": 648.0,
+          "prediccion": 606.3549978733063
+        },
+        {
+          "referencia": "2024-05-26",
+          "fecha": "2024-06-16",
+          "horizonte": 3,
+          "real": 790.0,
+          "prediccion": 647.6590142250061
+        },
+        {
+          "referencia": "2024-05-26",
+          "fecha": "2024-06-23",
+          "horizonte": 4,
+          "real": 739.0,
+          "prediccion": 734.3971953392029
+        },
+        {
+          "referencia": "2024-06-02",
+          "fecha": "2024-06-09",
+          "horizonte": 1,
+          "real": 648.0,
+          "prediccion": 649.3744621276855
+        },
+        {
+          "referencia": "2024-06-02",
+          "fecha": "2024-06-16",
+          "horizonte": 2,
+          "real": 790.0,
+          "prediccion": 667.0676023960114
+        },
+        {
+          "referencia": "2024-06-02",
+          "fecha": "2024-06-23",
+          "horizonte": 3,
+          "real": 739.0,
+          "prediccion": 700.7711186408997
+        },
+        {
+          "referencia": "2024-06-02",
+          "fecha": "2024-06-30",
+          "horizonte": 4,
+          "real": 758.0,
+          "prediccion": 780.2901084423065
+        },
+        {
+          "referencia": "2024-06-09",
+          "fecha": "2024-06-16",
+          "horizonte": 1,
+          "real": 790.0,
+          "prediccion": 688.0623173713684
+        },
+        {
+          "referencia": "2024-06-09",
+          "fecha": "2024-06-23",
+          "horizonte": 2,
+          "real": 739.0,
+          "prediccion": 713.0552685260773
+        },
+        {
+          "referencia": "2024-06-09",
+          "fecha": "2024-06-30",
+          "horizonte": 3,
+          "real": 758.0,
+          "prediccion": 685.3061172962189
+        },
+        {
+          "referencia": "2024-06-09",
+          "fecha": "2024-07-07",
+          "horizonte": 4,
+          "real": 768.0,
+          "prediccion": 798.61212849617
+        },
+        {
+          "referencia": "2024-06-16",
+          "fecha": "2024-06-23",
+          "horizonte": 1,
+          "real": 739.0,
+          "prediccion": 691.9981307983398
+        },
+        {
+          "referencia": "2024-06-16",
+          "fecha": "2024-06-30",
+          "horizonte": 2,
+          "real": 758.0,
+          "prediccion": 747.8020102977753
+        },
+        {
+          "referencia": "2024-06-16",
+          "fecha": "2024-07-07",
+          "horizonte": 3,
+          "real": 768.0,
+          "prediccion": 698.7778306007385
+        },
+        {
+          "referencia": "2024-06-16",
+          "fecha": "2024-07-14",
+          "horizonte": 4,
+          "real": 1082.0,
+          "prediccion": 789.9166390895844
+        },
+        {
+          "referencia": "2024-06-23",
+          "fecha": "2024-06-30",
+          "horizonte": 1,
+          "real": 758.0,
+          "prediccion": 725.0129356384277
+        },
+        {
+          "referencia": "2024-06-23",
+          "fecha": "2024-07-07",
+          "horizonte": 2,
+          "real": 768.0,
+          "prediccion": 786.3279786109924
+        },
+        {
+          "referencia": "2024-06-23",
+          "fecha": "2024-07-14",
+          "horizonte": 3,
+          "real": 1082.0,
+          "prediccion": 736.4521994590759
+        },
+        {
+          "referencia": "2024-06-23",
+          "fecha": "2024-07-21",
+          "horizonte": 4,
+          "real": 1017.0000000000001,
+          "prediccion": 789.0317671298981
+        },
+        {
+          "referencia": "2024-06-30",
+          "fecha": "2024-07-07",
+          "horizonte": 1,
+          "real": 768.0,
+          "prediccion": 764.165369272232
+        },
+        {
+          "referencia": "2024-06-30",
+          "fecha": "2024-07-14",
+          "horizonte": 2,
+          "real": 1082.0,
+          "prediccion": 781.5637092590332
+        },
+        {
+          "referencia": "2024-06-30",
+          "fecha": "2024-07-21",
+          "horizonte": 3,
+          "real": 1017.0000000000001,
+          "prediccion": 727.9362049102783
+        },
+        {
+          "referencia": "2024-06-30",
+          "fecha": "2024-07-28",
+          "horizonte": 4,
+          "real": 1058.0,
+          "prediccion": 775.9819962978363
+        },
+        {
+          "referencia": "2024-07-07",
+          "fecha": "2024-07-14",
+          "horizonte": 1,
+          "real": 1082.0,
+          "prediccion": 763.4124095439911
+        },
+        {
+          "referencia": "2024-07-07",
+          "fecha": "2024-07-21",
+          "horizonte": 2,
+          "real": 1017.0000000000001,
+          "prediccion": 778.8413116931915
+        },
+        {
+          "referencia": "2024-07-07",
+          "fecha": "2024-07-28",
+          "horizonte": 3,
+          "real": 1058.0,
+          "prediccion": 714.0489680767059
+        },
+        {
+          "referencia": "2024-07-07",
+          "fecha": "2024-08-04",
+          "horizonte": 4,
+          "real": 1102.0,
+          "prediccion": 762.0632536411285
+        },
+        {
+          "referencia": "2024-07-14",
+          "fecha": "2024-07-21",
+          "horizonte": 1,
+          "real": 1017.0000000000001,
+          "prediccion": 759.1952815055847
+        },
+        {
+          "referencia": "2024-07-14",
+          "fecha": "2024-07-28",
+          "horizonte": 2,
+          "real": 1058.0,
+          "prediccion": 746.2004544734955
+        },
+        {
+          "referencia": "2024-07-14",
+          "fecha": "2024-08-04",
+          "horizonte": 3,
+          "real": 1102.0,
+          "prediccion": 704.0321774482727
+        },
+        {
+          "referencia": "2024-07-14",
+          "fecha": "2024-08-11",
+          "horizonte": 4,
+          "real": 1087.0,
+          "prediccion": 728.7233204841614
+        },
+        {
+          "referencia": "2024-07-21",
+          "fecha": "2024-07-28",
+          "horizonte": 1,
+          "real": 1058.0,
+          "prediccion": 727.9750719070435
+        },
+        {
+          "referencia": "2024-07-21",
+          "fecha": "2024-08-04",
+          "horizonte": 2,
+          "real": 1102.0,
+          "prediccion": 688.6496212482452
+        },
+        {
+          "referencia": "2024-07-21",
+          "fecha": "2024-08-11",
+          "horizonte": 3,
+          "real": 1087.0,
+          "prediccion": 658.669445514679
+        },
+        {
+          "referencia": "2024-07-21",
+          "fecha": "2024-08-18",
+          "horizonte": 4,
+          "real": 1182.0,
+          "prediccion": 656.9859156608582
+        },
+        {
+          "referencia": "2024-07-28",
+          "fecha": "2024-08-04",
+          "horizonte": 1,
+          "real": 1102.0,
+          "prediccion": 694.4488716125488
+        },
+        {
+          "referencia": "2024-07-28",
+          "fecha": "2024-08-11",
+          "horizonte": 2,
+          "real": 1087.0,
+          "prediccion": 633.3626728057861
+        },
+        {
+          "referencia": "2024-07-28",
+          "fecha": "2024-08-18",
+          "horizonte": 3,
+          "real": 1182.0,
+          "prediccion": 607.8155136108398
+        },
+        {
+          "referencia": "2024-07-28",
+          "fecha": "2024-08-25",
+          "horizonte": 4,
+          "real": 1162.0,
+          "prediccion": 586.7517213821411
+        },
+        {
+          "referencia": "2024-08-04",
+          "fecha": "2024-08-11",
+          "horizonte": 1,
+          "real": 1087.0,
+          "prediccion": 608.1769766807556
+        },
+        {
+          "referencia": "2024-08-04",
+          "fecha": "2024-08-18",
+          "horizonte": 2,
+          "real": 1182.0,
+          "prediccion": 542.0132758617401
+        },
+        {
+          "referencia": "2024-08-04",
+          "fecha": "2024-08-25",
+          "horizonte": 3,
+          "real": 1162.0,
+          "prediccion": 504.5199329853058
+        },
+        {
+          "referencia": "2024-08-04",
+          "fecha": "2024-09-01",
+          "horizonte": 4,
+          "real": 1015.0,
+          "prediccion": 479.8344727754593
+        },
+        {
+          "referencia": "2024-08-11",
+          "fecha": "2024-08-18",
+          "horizonte": 1,
+          "real": 1182.0,
+          "prediccion": 552.4954104423523
+        },
+        {
+          "referencia": "2024-08-11",
+          "fecha": "2024-08-25",
+          "horizonte": 2,
+          "real": 1162.0,
+          "prediccion": 471.9623159170151
+        },
+        {
+          "referencia": "2024-08-11",
+          "fecha": "2024-09-01",
+          "horizonte": 3,
+          "real": 1015.0,
+          "prediccion": 448.014239192009
+        },
+        {
+          "referencia": "2024-08-11",
+          "fecha": "2024-09-08",
+          "horizonte": 4,
+          "real": 1088.0,
+          "prediccion": 413.9939274787903
+        },
+        {
+          "referencia": "2024-08-18",
+          "fecha": "2024-08-25",
+          "horizonte": 1,
+          "real": 1162.0,
+          "prediccion": 488.1640235185623
+        },
+        {
+          "referencia": "2024-08-18",
+          "fecha": "2024-09-01",
+          "horizonte": 2,
+          "real": 1015.0,
+          "prediccion": 392.96040439605713
+        },
+        {
+          "referencia": "2024-08-18",
+          "fecha": "2024-09-08",
+          "horizonte": 3,
+          "real": 1088.0,
+          "prediccion": 373.2201511859894
+        },
+        {
+          "referencia": "2024-08-18",
+          "fecha": "2024-09-15",
+          "horizonte": 4,
+          "real": 1143.0,
+          "prediccion": 345.99420273303986
+        },
+        {
+          "referencia": "2024-08-25",
+          "fecha": "2024-09-01",
+          "horizonte": 1,
+          "real": 1015.0,
+          "prediccion": 406.4251981973648
+        },
+        {
+          "referencia": "2024-08-25",
+          "fecha": "2024-09-08",
+          "horizonte": 2,
+          "real": 1088.0,
+          "prediccion": 323.71296072006226
+        },
+        {
+          "referencia": "2024-08-25",
+          "fecha": "2024-09-15",
+          "horizonte": 3,
+          "real": 1143.0,
+          "prediccion": 316.17835783958435
+        },
+        {
+          "referencia": "2024-08-25",
+          "fecha": "2024-09-22",
+          "horizonte": 4,
+          "real": 1021.9999999999999,
+          "prediccion": 295.29258823394775
+        },
+        {
+          "referencia": "2024-09-01",
+          "fecha": "2024-09-08",
+          "horizonte": 1,
+          "real": 1088.0,
+          "prediccion": 359.35649955272675
+        },
+        {
+          "referencia": "2024-09-01",
+          "fecha": "2024-09-15",
+          "horizonte": 2,
+          "real": 1143.0,
+          "prediccion": 287.1539274454117
+        },
+        {
+          "referencia": "2024-09-01",
+          "fecha": "2024-09-22",
+          "horizonte": 3,
+          "real": 1021.9999999999999,
+          "prediccion": 290.56285750865936
+        },
+        {
+          "referencia": "2024-09-01",
+          "fecha": "2024-09-29",
+          "horizonte": 4,
+          "real": 908.0,
+          "prediccion": 277.5521008968353
+        },
+        {
+          "referencia": "2024-09-08",
+          "fecha": "2024-09-15",
+          "horizonte": 1,
+          "real": 1143.0,
+          "prediccion": 343.22966980934143
+        },
+        {
+          "referencia": "2024-09-08",
+          "fecha": "2024-09-22",
+          "horizonte": 2,
+          "real": 1021.9999999999999,
+          "prediccion": 288.06694853305817
+        },
+        {
+          "referencia": "2024-09-08",
+          "fecha": "2024-09-29",
+          "horizonte": 3,
+          "real": 908.0,
+          "prediccion": 290.9358334541321
+        },
+        {
+          "referencia": "2024-09-08",
+          "fecha": "2024-10-06",
+          "horizonte": 4,
+          "real": 854.0,
+          "prediccion": 276.5156182050705
+        },
+        {
+          "referencia": "2024-09-15",
+          "fecha": "2024-09-22",
+          "horizonte": 1,
+          "real": 1021.9999999999999,
+          "prediccion": 330.6655008792877
+        },
+        {
+          "referencia": "2024-09-15",
+          "fecha": "2024-09-29",
+          "horizonte": 2,
+          "real": 908.0,
+          "prediccion": 285.9803797006607
+        },
+        {
+          "referencia": "2024-09-15",
+          "fecha": "2024-10-06",
+          "horizonte": 3,
+          "real": 854.0,
+          "prediccion": 276.26039159297943
+        },
+        {
+          "referencia": "2024-09-15",
+          "fecha": "2024-10-13",
+          "horizonte": 4,
+          "real": 702.0,
+          "prediccion": 269.89742255210876
+        },
+        {
+          "referencia": "2024-09-22",
+          "fecha": "2024-09-29",
+          "horizonte": 1,
+          "real": 908.0,
+          "prediccion": 306.8089088201523
+        },
+        {
+          "referencia": "2024-09-22",
+          "fecha": "2024-10-06",
+          "horizonte": 2,
+          "real": 854.0,
+          "prediccion": 279.14382219314575
+        },
+        {
+          "referencia": "2024-09-22",
+          "fecha": "2024-10-13",
+          "horizonte": 3,
+          "real": 702.0,
+          "prediccion": 263.9942618608475
+        },
+        {
+          "referencia": "2024-09-22",
+          "fecha": "2024-10-20",
+          "horizonte": 4,
+          "real": 597.0,
+          "prediccion": 254.4497935771942
+        },
+        {
+          "referencia": "2024-09-29",
+          "fecha": "2024-10-06",
+          "horizonte": 1,
+          "real": 854.0,
+          "prediccion": 298.18791449069977
+        },
+        {
+          "referencia": "2024-09-29",
+          "fecha": "2024-10-13",
+          "horizonte": 2,
+          "real": 702.0,
+          "prediccion": 282.8684288263321
+        },
+        {
+          "referencia": "2024-09-29",
+          "fecha": "2024-10-20",
+          "horizonte": 3,
+          "real": 597.0,
+          "prediccion": 261.6994012594223
+        },
+        {
+          "referencia": "2024-09-29",
+          "fecha": "2024-10-27",
+          "horizonte": 4,
+          "real": 588.0,
+          "prediccion": 246.641399204731
+        },
+        {
+          "referencia": "2024-10-06",
+          "fecha": "2024-10-13",
+          "horizonte": 1,
+          "real": 702.0,
+          "prediccion": 281.21699368953705
+        },
+        {
+          "referencia": "2024-10-06",
+          "fecha": "2024-10-20",
+          "horizonte": 2,
+          "real": 597.0,
+          "prediccion": 264.352986574173
+        },
+        {
+          "referencia": "2024-10-06",
+          "fecha": "2024-10-27",
+          "horizonte": 3,
+          "real": 588.0,
+          "prediccion": 248.74670958518982
+        },
+        {
+          "referencia": "2024-10-06",
+          "fecha": "2024-11-03",
+          "horizonte": 4,
+          "real": 494.0,
+          "prediccion": 225.6960188150406
+        },
+        {
+          "referencia": "2024-10-13",
+          "fecha": "2024-10-20",
+          "horizonte": 1,
+          "real": 597.0,
+          "prediccion": 237.16812819242477
+        },
+        {
+          "referencia": "2024-10-13",
+          "fecha": "2024-10-27",
+          "horizonte": 2,
+          "real": 588.0,
+          "prediccion": 227.35482984781265
+        },
+        {
+          "referencia": "2024-10-13",
+          "fecha": "2024-11-03",
+          "horizonte": 3,
+          "real": 494.0,
+          "prediccion": 220.89130717515945
+        },
+        {
+          "referencia": "2024-10-13",
+          "fecha": "2024-11-10",
+          "horizonte": 4,
+          "real": 387.0,
+          "prediccion": 190.71488255262375
+        },
+        {
+          "referencia": "2024-10-20",
+          "fecha": "2024-10-27",
+          "horizonte": 1,
+          "real": 588.0,
+          "prediccion": 210.8987495303154
+        },
+        {
+          "referencia": "2024-10-20",
+          "fecha": "2024-11-03",
+          "horizonte": 2,
+          "real": 494.0,
+          "prediccion": 196.01843148469925
+        },
+        {
+          "referencia": "2024-10-20",
+          "fecha": "2024-11-10",
+          "horizonte": 3,
+          "real": 387.0,
+          "prediccion": 192.1442310810089
+        },
+        {
+          "referencia": "2024-10-20",
+          "fecha": "2024-11-17",
+          "horizonte": 4,
+          "real": 431.0,
+          "prediccion": 174.2319633960724
+        },
+        {
+          "referencia": "2024-10-27",
+          "fecha": "2024-11-03",
+          "horizonte": 1,
+          "real": 494.0,
+          "prediccion": 183.09204864501953
+        },
+        {
+          "referencia": "2024-10-27",
+          "fecha": "2024-11-10",
+          "horizonte": 2,
+          "real": 387.0,
+          "prediccion": 176.80170494318008
+        },
+        {
+          "referencia": "2024-10-27",
+          "fecha": "2024-11-17",
+          "horizonte": 3,
+          "real": 431.0,
+          "prediccion": 162.54742527008057
+        },
+        {
+          "referencia": "2024-10-27",
+          "fecha": "2024-11-24",
+          "horizonte": 4,
+          "real": 402.0,
+          "prediccion": 160.95713204145432
+        },
+        {
+          "referencia": "2024-11-03",
+          "fecha": "2024-11-10",
+          "horizonte": 1,
+          "real": 387.0,
+          "prediccion": 163.10494583845139
+        },
+        {
+          "referencia": "2024-11-03",
+          "fecha": "2024-11-17",
+          "horizonte": 2,
+          "real": 431.0,
+          "prediccion": 157.47079187631607
+        },
+        {
+          "referencia": "2024-11-03",
+          "fecha": "2024-11-24",
+          "horizonte": 3,
+          "real": 402.0,
+          "prediccion": 144.39820140600204
+        },
+        {
+          "referencia": "2024-11-03",
+          "fecha": "2024-12-01",
+          "horizonte": 4,
+          "real": 340.0,
+          "prediccion": 150.23272651433945
+        },
+        {
+          "referencia": "2024-11-10",
+          "fecha": "2024-11-17",
+          "horizonte": 1,
+          "real": 431.0,
+          "prediccion": 146.1127365231514
+        },
+        {
+          "referencia": "2024-11-10",
+          "fecha": "2024-11-24",
+          "horizonte": 2,
+          "real": 402.0,
+          "prediccion": 133.8882268667221
+        },
+        {
+          "referencia": "2024-11-10",
+          "fecha": "2024-12-01",
+          "horizonte": 3,
+          "real": 340.0,
+          "prediccion": 99.40598678588867
+        },
+        {
+          "referencia": "2024-11-10",
+          "fecha": "2024-12-08",
+          "horizonte": 4,
+          "real": 312.0,
+          "prediccion": 129.62101340293884
+        },
+        {
+          "referencia": "2024-11-17",
+          "fecha": "2024-11-24",
+          "horizonte": 1,
+          "real": 402.0,
+          "prediccion": 119.14166134595871
+        },
+        {
+          "referencia": "2024-11-17",
+          "fecha": "2024-12-01",
+          "horizonte": 2,
+          "real": 340.0,
+          "prediccion": 118.78172940015793
+        },
+        {
+          "referencia": "2024-11-17",
+          "fecha": "2024-12-08",
+          "horizonte": 3,
+          "real": 312.0,
+          "prediccion": 54.0007808804512
+        },
+        {
+          "referencia": "2024-11-17",
+          "fecha": "2024-12-15",
+          "horizonte": 4,
+          "real": 197.0,
+          "prediccion": 102.20807641744614
+        },
+        {
+          "referencia": "2024-11-24",
+          "fecha": "2024-12-01",
+          "horizonte": 1,
+          "real": 340.0,
+          "prediccion": 113.58813431859016
+        },
+        {
+          "referencia": "2024-11-24",
+          "fecha": "2024-12-08",
+          "horizonte": 2,
+          "real": 312.0,
+          "prediccion": 116.07445904612541
+        },
+        {
+          "referencia": "2024-11-24",
+          "fecha": "2024-12-15",
+          "horizonte": 3,
+          "real": 197.0,
+          "prediccion": 43.36441498994827
+        },
+        {
+          "referencia": "2024-11-24",
+          "fecha": "2024-12-22",
+          "horizonte": 4,
+          "real": 125.0,
+          "prediccion": 65.40416634082794
+        }
+      ]
+    },
+    {
+      "id": "90b7f59927b54734be64bcb9ce397c39",
+      "modelo": "cnn",
+      "archivo_modelo": "models/CNN_Models/Img_classify/CNN_Vector_Clasification_9.keras",
+      "identidad": "5758cbc12e7ebef92995c47a23e6c7130430a9087f9d0021ec6bd01499226ff3",
+      "conjunto": "Imágenes / val / hasta 1000 por especie",
+      "origen": "Calculada",
+      "fecha": "2026-11-16T18:14:14.988201+00:00",
+      "muestras": 4000,
+      "metricas": {
+        "accuracy": 0.58075,
+        "precision_macro": 0.5979539428726732,
+        "recall_macro": 0.58075,
+        "f1_macro": 0.5717903947338313,
+        "f1_ponderado": 0.5717903947338313
+      },
+      "matriz": [
+        {
+          "Real": "aegypti",
+          "aegypti": 701,
+          "albopictus": 74,
+          "anopheles": 133,
+          "culex": 92
+        },
+        {
+          "Real": "albopictus",
+          "aegypti": 396,
+          "albopictus": 421,
+          "anopheles": 148,
+          "culex": 35
+        },
+        {
+          "Real": "anopheles",
+          "aegypti": 34,
+          "albopictus": 31,
+          "anopheles": 758,
+          "culex": 177
+        },
+        {
+          "Real": "culex",
+          "aegypti": 109,
+          "albopictus": 80,
+          "anopheles": 368,
+          "culex": 443
+        }
+      ],
+      "por_clase": [
+        {
+          "Clase": "aegypti",
+          "precision": 0.5653225806,
+          "recall": 0.701,
+          "f1-score": 0.6258928571,
+          "support": 1000
+        },
+        {
+          "Clase": "albopictus",
+          "precision": 0.6947194719,
+          "recall": 0.421,
+          "f1-score": 0.5242839352,
+          "support": 1000
+        },
+        {
+          "Clase": "anopheles",
+          "precision": 0.5387348969,
+          "recall": 0.758,
+          "f1-score": 0.6298296635,
+          "support": 1000
+        },
+        {
+          "Clase": "culex",
+          "precision": 0.593038822,
+          "recall": 0.443,
+          "f1-score": 0.5071551231,
+          "support": 1000
+        }
+      ]
+    },
+    {
+      "id": "234059d2311a46d984411bc0afffe3f5",
+      "modelo": "ann",
+      "archivo_modelo": "models/ANN_Models/Acciones/checkpoints/ann_acciones.keras",
+      "identidad": "5a1cc2ad5211acd8e64d7afa9bc039d9bc1d33f54ad55f12ea87879c4963c7dd",
+      "conjunto": "Acciones / validación temporal (último 20% de fechas)",
+      "origen": "Calculada",
+      "fecha": "2026-11-16T18:15:54.278929+00:00",
+      "muestras": 415,
+      "metricas": {
+        "accuracy": 0.8746987951807229,
+        "f1_macro": 0.7504736497062431,
+        "precision_macro": 0.8600114261368037,
+        "recall_macro": 0.7020333456379968
+      },
+      "matriz": [
+        {
+          "Real": "monitoreo_normal",
+          "monitoreo_normal": 13,
+          "eliminacion_criaderos": 0,
+          "fumigacion_focalizada": 1,
+          "alerta_sanitaria": 13
+        },
+        {
+          "Real": "eliminacion_criaderos",
+          "monitoreo_normal": 0,
+          "eliminacion_criaderos": 17,
+          "fumigacion_focalizada": 0,
+          "alerta_sanitaria": 13
+        },
+        {
+          "Real": "fumigacion_focalizada",
+          "monitoreo_normal": 1,
+          "eliminacion_criaderos": 0,
+          "fumigacion_focalizada": 35,
+          "alerta_sanitaria": 7
+        },
+        {
+          "Real": "alerta_sanitaria",
+          "monitoreo_normal": 1,
+          "eliminacion_criaderos": 0,
+          "fumigacion_focalizada": 16,
+          "alerta_sanitaria": 298
+        }
+      ],
+      "por_clase": [
+        {
+          "clase": "monitoreo_normal",
+          "precision": 0.8666666667,
+          "recall": 0.4814814815,
+          "f1": 0.619047619,
+          "support": 27
+        },
+        {
+          "clase": "eliminacion_criaderos",
+          "precision": 1.0,
+          "recall": 0.5666666667,
+          "f1": 0.7234042553,
+          "support": 30
+        },
+        {
+          "clase": "fumigacion_focalizada",
+          "precision": 0.6730769231,
+          "recall": 0.8139534884,
+          "f1": 0.7368421053,
+          "support": 43
+        },
+        {
+          "clase": "alerta_sanitaria",
+          "precision": 0.9003021148,
+          "recall": 0.946031746,
+          "f1": 0.9226006192,
+          "support": 315
+        }
+      ],
+      "predicciones": [
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "eliminacion_criaderos",
+          "predicha": "eliminacion_criaderos"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "monitoreo_normal",
+          "predicha": "monitoreo_normal"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "alerta_sanitaria"
+        },
+        {
+          "real": "alerta_sanitaria",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        },
+        {
+          "real": "fumigacion_focalizada",
+          "predicha": "fumigacion_focalizada"
+        }
+      ]
+    }
+  ]
+}

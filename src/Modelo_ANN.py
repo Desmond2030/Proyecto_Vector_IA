@@ -1,3 +1,4 @@
+# ESTADO_ARCHIVO: EN_MODIFICACION
 import sys
 import os
 
@@ -90,8 +91,6 @@ class Modelo_ANN(TabularDataProcessor, ABC):
         assert not columnas, f"Columnas no mencionadas: {columnas}"   
         
         
-        if stratify:
-            raise ValueError("La división temporal requiere stratify=False para conservar juntas las fechas.")
         if not isinstance(self._data.index, pd.DatetimeIndex) or self._data.index.hasnans:
             raise ValueError("Se requiere un DatetimeIndex sin fechas nulas.")
 
@@ -149,7 +148,7 @@ class Modelo_ANN(TabularDataProcessor, ABC):
                             optimizer:str,
                             n_output:int,
                             leakyrelu_negative_slope: float = None,
-                            n_down = None,
+                            n_keep = None,
                             dropout:float= None,
                             fun_out:str= None,
                             metrics = [tf.keras.metrics.AUC(curve='PR', name='prc')]):
@@ -173,8 +172,8 @@ class Modelo_ANN(TabularDataProcessor, ABC):
             
             
             
-            if n_down and int((neuron_decrease * n_down)) > n_output:
-                neuron_decrease = int((neuron_decrease * n_down))
+            if n_keep and int((neuron_decrease * n_keep)) > n_output:
+                neuron_decrease = int((neuron_decrease * n_keep))
         
             
             if fun_act == 'PReLU' :
@@ -184,7 +183,7 @@ class Modelo_ANN(TabularDataProcessor, ABC):
                 self._model.add(Dense(units=neuron_decrease,activation=fun_act))
             
             if dropout and n_down:
-                self._model.add(Dropout(dropout * n_down))
+                self._model.add(Dropout(dropout * n_keep))
             elif dropout:
                 self._model.add(Dropout(dropout))
                 
@@ -483,9 +482,17 @@ class Modelo_ANN(TabularDataProcessor, ABC):
                         ejes[0, i].plot([minimo, maximo], [minimo, maximo], 'r--')
                         ejes[0, i].set(title=str(nombre), xlabel='Real', ylabel='Predicción')
                 else:
-                    fig, ax = plt.subplots(figsize=(8, 6))
-                    sns.heatmap(resultado['matriz_confusion'], annot=True, fmt='d', cmap='Blues', ax=ax)
-                    ax.set_title('Matriz de confusión')
+                    matriz = resultado['matriz_confusion']
+                    conteos = pd.DataFrame({
+                        'Reales': matriz.sum(axis=1).to_numpy(),
+                        'Predichas': matriz.sum(axis=0).to_numpy(),
+                    }, index=pd.Index(categorias, name='Clase'))
+                    fig, ejes = plt.subplots(1, 2, figsize=(13, 5))
+                    sns.heatmap(matriz, annot=True, fmt='d', cmap='Blues', ax=ejes[0])
+                    ejes[0].set_title('Matriz de confusión')
+                    conteos.plot.bar(ax=ejes[1])
+                    ejes[1].set_title('Distribución real y predicha')
+                    ejes[1].set_ylabel('Cantidad')
                 fig.tight_layout()
                 plt.show()
         return self

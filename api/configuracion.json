@@ -1,6 +1,6 @@
 {
   "cnn": {
-    "archivo": "models/CNN_Models/Img_classify/CNN_Vector_Clasification_9.keras",
+    "archivo": "models/CNN_Models/Img_classify/checkpoints/CNN_Vector_mnV2.keras",
     "columnas": [],
     "clases": [
       "aegypti",
@@ -20,7 +20,7 @@
     "clase_deteccion": "aegypti"
   },
   "rnn": {
-    "archivo": "models/RNN_Models/checkpoints/GRU_nacional.keras",
+    "archivo": "models/RNN_Models/checkpoints/SimpleRNN_nacional.keras",
     "columnas": [
       "poblacion",
       "lluvia_mm",
@@ -53,8 +53,8 @@
       "humedad_rel_pct_lag1"
     ],
     "clases": [],
-    "scaler": "models/scalers/x_scaler_GRU_RNN_Model",
-    "scaler_salida": "models/scalers/y_scalerGRU_RNN_Model",
+    "scaler": "models/scalers/x_scaler_Simple_RNN_Model",
+    "scaler_salida": "models/scalers/y_scalerSimple_RNN_Model",
     "serie": "data/proceced/archivos_parquet/vectoria_dengue_nacional_real.parquet",
     "ventana": 26,
     "horizonte": 4,
@@ -65,7 +65,7 @@
     "clase_deteccion": "aegypti"
   },
   "ann": {
-    "archivo": "models/ANN_Models/Acciones/checkpoints/ann_acciones.keras",
+    "archivo": "models/ANN_Models/Acciones/ann_acciones_87_acc.keras",
     "columnas": [
       "casos_pred_4sem",
       "casos_umbral_endemico",

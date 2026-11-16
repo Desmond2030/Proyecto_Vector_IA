@@ -19,6 +19,8 @@ class ApiClient:
                 response = session.request(method, self.url + path, json=payload, data=binary,
                                            params=params, timeout=(5, timeout))
             data = response.json()
+        except requests.Timeout as exc:
+            raise ErrorAPI('La operación excedió el tiempo de espera. Si estabas evaluando, consulta el historial antes de repetirla: la API puede continuar calculando.') from exc
         except requests.RequestException as exc:
             raise ErrorAPI('No hay conexión con VectorIA. Inicia los servicios con python app/run.py.') from exc
         except ValueError as exc:

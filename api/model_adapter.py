@@ -1,6 +1,7 @@
 # ESTADO_ARCHIVO: EN_MODIFICACION
 """Adaptación de las clases del proyecto, sin entrenamiento."""
 import hashlib
+from pathlib import Path
 import numpy as np
 from sklearn.utils.validation import check_is_fitted
 from api.loaders import cargar_archivo, ruta_permitida, datos_procesados
@@ -103,7 +104,11 @@ class ModeloInferencia:
     def clasificar(self, path):
         self.instancia.img_prediction(path)
         label = self.instancia.predictions
-        return {'especie': label, 'aegypti_detectado': int(label == self.config.clase_deteccion)}
+        nombres = {'aegypti': 'Aedes aegypti', 'albopictus': 'Aedes albopictus',
+                   'anopheles': 'Anopheles', 'culex': 'Culex'}
+        return {'imagen': Path(path).name, 'especie': label,
+                'categoria': nombres.get(label, label),
+                'aegypti_detectado': int(label == 'aegypti')}
 
     def recomendar(self, frame):
         self.instancia.make_prediction(data=frame[self.config.columnas], target='recomendacion',

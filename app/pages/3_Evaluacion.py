@@ -26,7 +26,7 @@ with calculate:
     if slot == 'cnn':
         a, b = st.columns(2)
         request['conjunto'] = a.selectbox('Conjunto de imágenes', ['val', 'test'], format_func=lambda v: 'Validación' if v == 'val' else 'Prueba final')
-        request['limite'] = b.number_input('Máximo de imágenes por especie', min_value=1, max_value=1000, value=20, step=1)
+        request['limite'] = b.number_input('Máximo de imágenes por especie', min_value=1, max_value=1000, value=1000, step=1)
         st.caption('Se toman las primeras imágenes por nombre de cada especie, hasta el máximo indicado. Se mostrará el tamaño de la muestra evaluada.')
     elif slot == 'ann':
         st.write('Dataset de acciones procesado · último 20% de fechas.')
@@ -37,13 +37,13 @@ with calculate:
         frame = pd.DataFrame(source['filas'])
         a, b = st.columns(2)
         request['ubicacion'] = a.selectbox('Ubicación', sorted(frame[cfg['grupo']].astype(str).unique())) if cfg['grupo'] else None
-        request['limite'] = b.number_input('Máximo de ventanas a evaluar', min_value=1, max_value=1000, value=20, step=1)
+        request['limite'] = b.number_input('Máximo de ventanas a evaluar', min_value=1, max_value=1000, value=1000, step=1)
         st.caption('Último 20% de fechas de la serie elegida. Cada ventana usa 26 semanas y se compara con las cuatro semanas posteriores. Se evalúan las últimas ventanas disponibles.')
         procedencia(cfg['serie'])
     if st.button('Calcular y actualizar métricas', type='primary', disabled=not ready):
         try:
             with st.spinner('Calculando métricas con el modelo seleccionado…'):
-                result = api.request('POST', '/evaluate', request, timeout=600)
+                result = api.request('POST', '/evaluate', request, timeout=1800)
             st.session_state['evaluacion_reciente'] = result
             st.success('Evaluación guardada. Las métricas de Inicio están actualizadas.')
         except ErrorAPI as exc:

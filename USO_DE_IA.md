@@ -502,3 +502,54 @@ Solo consulta
 **Reflexión sobre cómo la IA ayudó en el aprendizaje:** Pendiente de completar por el desarrollador.
 
 **Modificaciones realizadas por el desarrollador al código/análisis generado:** Pendiente de completar por el desarrollador.
+
+
+## Intervención — Subconjuntos CNN de 500/100 imágenes por categoría
+
+**Fecha:** 2026-11-13 (America/Costa_Rica).
+
+**Herramientas:** ChatGPT (Codex), PowerShell/WSL, Python, Pillow, NumPy y SciPy del entorno existente.
+
+**Prompts utilizados:** «Quiero que de las particiones de la carpeta data/imagenes del proyecto generes copias de las imagenes del proyecto para nuevos subsets de entrenamineto y validacion, que sean de la misma categoria pero mas pequeños, que el de entrenamiento se de unas 500 imagenes por categoria y la validacion sea de unas 100 imagen, que todas la imagenes de estos subset nuevos se almacenaran en la parte de data procesada en una carpeta para imagenes, verifica que las imagenes sean distintas entre categorias y que la proporcion de mosquitos y larvas sea equitativa en cada categoria»; continuación: «Prosigue con la tarea anterior».
+
+**Tareas realizadas:**
+- Identificación de la raíz WSL y uso de la carpeta existente data/proceced, sin renombrarla.
+- Cruce del inventario de 28.636 imágenes con los catálogos de Larvas.zip y del ZIP de adultos dividido en doce segmentos. Mapeo de etapa y categoría conservando las etiquetas originales.
+- Creación de 2.400 copias en data/proceced/Imagenes/subset_500_100: por cada categoría aegypti, albopictus, anopheles y culex, train contiene 250 adultos y 250 larvas y val contiene 50 adultos y 50 larvas. Semilla 45 y particiones originales respetadas.
+- Conservación de nombres, formatos, resolución y contenido binario. Sin aumentos, recortes, enlaces, movimientos ni modificaciones de originales, test, notebooks, modelos, configuración o dependencias.
+- Exclusión conservadora de coincidencias CRC/tamaño entre categorías o con test, duplicados documentados previamente y candidatos con hashes exactos o perceptuales próximos a los ya seleccionados.
+- Adición de manifiestos, scripts utilizados, resumen, exclusiones, revisión visual y documentación dentro del nuevo subconjunto. Los scripts conservados reflejan las rutas de ejecución WSL/temporales de esta intervención.
+
+**Comprobaciones y límites:**
+- Cada imagen seleccionada coincide en tamaño y CRC32 con su archivo de origen. Cada copia y su original fueron comprobados con SHA-256.
+- 2.400 hashes de bytes y 2.400 hashes de píxeles RGB distintos entre las imágenes seleccionadas, incluyendo categorías y train/val.
+- Filtro pHash de 64 bits con ocho rotaciones/reflejos y umbral de Hamming <= 6. Se comprobó el índice BK con 500 consultas frente a fuerza bruta y se realizó una comparación exhaustiva independiente de los hashes seleccionados.
+- Verificación independiente de nombres, recuentos, balance 50/50, hashes y ausencia de enlaces. Inspección visual de 160 imágenes seleccionadas, 20 por categoría/etapa, sin discrepancias de etapa observadas en la muestra.
+- El balance usa etiquetas de procedencia. No se certifica nuevamente la taxonomía de cada imagen ni la independencia de individuos; la similitud perceptual no detecta todas las variantes y puede descartar imágenes legítimas parecidas. No se realizó una nueva comparación perceptual exhaustiva contra todo test ni un entrenamiento.
+- Se redujo el número de trabajadores y se procesaron los hashes RGB por bloques para limitar el consumo de memoria al leer imágenes de hasta 40 megapíxeles.
+- Se preservó el contenido previo de este registro. Sin staging, commit ni push.
+
+**Archivos modificados:** nuevas copias y documentación en data/proceced/Imagenes/subset_500_100/; USO_DE_IA.md (solo adición). Scripts y vistas de revisión temporales en la carpeta de trabajo Windows.
+
+**Reflexión sobre cómo la IA ayudó en el aprendizaje:** Pendiente de completar por el desarrollador.
+
+**Modificaciones realizadas por el desarrollador al código/análisis generado:** Pendiente de completar por el desarrollador.
+
+
+## Intervención — Distribución real y predicha en la evaluación ANN
+
+**Fecha:** 2026-11-13 (America/Costa_Rica).
+
+**Herramientas:** ChatGPT (Codex), PowerShell/WSL, Python, NumPy, pandas y Matplotlib del entorno existente.
+
+**Prompt utilizado:** «Integra en la parte de la evaluacion de modelos de redes densas (Modelo_ANN), junto al graficoo de la matriz de confucion, el grfico de la distribucion entre predichos y reales como en la imagen, igual a como se realiza enla evaluacion del modelo de redes convolucionales».
+
+**Tareas realizadas:** En make_prediction, la evaluación de clasificación con graficar=True muestra la matriz de confusión y las barras de Reales/Predichas en dos paneles, con tamaño y estilo de la CNN. Los conteos se obtienen sumando filas y columnas de la matriz; conservan el orden de categorias e incluyen clases con conteo cero. Se añadió el distintivo EN_MODIFICACION al archivo intervenido. Firmas, resultados, métricas y evaluación de regresión conservados.
+
+**Comprobaciones y límites:** Sintaxis y diff revisados. La ejecución inicial de las ocho pruebas existentes obtuvo siete aprobadas y un error ajeno al gráfico: set_scaled_partitions intenta guardar ../models/scalers/ANN_scaler, ruta inexistente al ejecutar desde la raíz. Las ocho pasaron al sustituir temporalmente save_load_scaler por un mock para evitar escritura de artefactos. Comprobación adicional con predicciones controladas verificó conteos reales [1, 2, 0], predichos [2, 1, 0], orden no alfabético de categorías, clase ausente, ejes y leyenda. Vista sintética renderizada e inspeccionada. No se entrenó ni ejecutó el notebook completo. Sin cambios en datos, modelos, dependencias ni pruebas del repositorio; sin staging, commit ni push.
+
+**Archivos modificados:** src/Modelo_ANN.py y USO_DE_IA.md (solo adición). Scripts auxiliares y vista sintética en la carpeta temporal del espacio de trabajo Windows.
+
+**Reflexión sobre cómo la IA ayudó en el aprendizaje:** Pendiente de completar por el desarrollador.
+
+**Modificaciones realizadas por el desarrollador al código/análisis generado:** Pendiente de completar por el desarrollador.

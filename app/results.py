@@ -2,7 +2,7 @@
 import altair as alt
 import pandas as pd
 import streamlit as st
-from app.ui import COLORES
+from app.ui import color_pagina
 
 
 def descargar(frame, label='Descargar CSV', nombre='vectoria.csv', key=None):
@@ -18,7 +18,7 @@ def matriz_interactiva(cells):
     base = alt.Chart(frame).encode(x=alt.X('variable_2:N', title=None, sort=None, axis=alt.Axis(labelLimit=240, labelAngle=-45)),
                                   y=alt.Y('variable_1:N', title=None, sort=None, axis=alt.Axis(labelLimit=240)),
                                   tooltip=['variable_1', 'variable_2', 'metodo', 'detalle'])
-    color = alt.condition('isValid(datum.valor)', alt.Color('valor:Q', scale=alt.Scale(domain=[-1, 0, 1], range=['#386c9b', '#f3f1e7', '#b86a16']), title='Coeficiente'), alt.value('#d9ddd7'))
+    color = alt.condition('isValid(datum.valor)', alt.Color('valor:Q', scale=alt.Scale(domain=[-1, 0, 1], range=['#7fabc9', '#f3f1e7', '#d3a568']), title='Coeficiente'), alt.value('#d9ddd7'))
     chart = base.mark_rect(stroke='#f7f6f2', strokeWidth=1).encode(color=color)
     if frame.variable_1.nunique() <= 12:
         chart += base.mark_text(fontSize=11).encode(text=alt.Text('valor:Q', format='.2f'), color=alt.value('#232827'))
@@ -38,27 +38,32 @@ def mostrar_resultado(result):
                 if value is None:
                     st.info(result.get('errores', {}).get(slot, 'Sin resultado disponible.'))
                 elif slot == 'cnn':
-                    st.subheader(value['especie'].replace('_', ' ').capitalize())
-                    st.caption('Aegypti detectado: ' + ('Sí' if value['aegypti_detectado'] else 'No'))
+                    st.subheader(value.get('categoria', value['especie']))
+                    st.caption('Imagen analizada')
+                    st.text(value.get('imagen', '—'))
+                    st.caption('Aedes aegypti detectado: ' + ('Sí' if value['aegypti_detectado'] else 'No'))
                 elif slot == 'rnn':
                     st.metric('Total de las próximas 4 semanas', f"{value['total']:,.1f}")
                     st.caption('Casos previstos · suma sin redondear para la entrada ANN')
-                    frame = pd.DataFrame(value['semanas']).rename(columns={'fecha': 'Semana', 'casos': 'Casos previstos'})
+                    frame = pd.DataFrame(value['semanas']).rename(columns={'fecha': 'Inicio de semana', 'casos': 'Casos previstos'})
+                    frame.insert(0, 'Semana', range(1, len(frame) + 1))
                     st.dataframe(frame, hide_index=True, width='stretch',
                                  column_config={'Casos previstos': st.column_config.NumberColumn(format='%.2f')})
                 else:
                     st.subheader(value['accion'].replace('_', ' ').capitalize())
+                    st.caption('Entrada recibida: ' + ('Aedes aegypti detectado' if cnn['aegypti_detectado'] else 'sin detección de Aedes aegypti') + f" · {rnn['total']:,.2f} casos previstos en 4 semanas.")
                     st.caption('Calculada con la detección, el pronóstico y el contexto ingresado.')
     if rnn:
         frame = pd.DataFrame(rnn['semanas'])
-        chart = alt.Chart(frame).mark_line(point=True, color=COLORES['prediccion']).encode(
+        chart = alt.Chart(frame).mark_line(point=True, color=color_pagina('prediccion')).encode(
             x=alt.X('fecha:T', title='Semana futura', axis=alt.Axis(format='%d/%m/%Y')),
             y=alt.Y('casos:Q', title='Casos previstos', scale=alt.Scale(zero=False)),
             tooltip=['fecha', alt.Tooltip('casos:Q', format='.2f')])
         st.altair_chart(chart.properties(height=240), width='stretch')
     summary = {'Fecha de referencia': result['fecha'], 'Ubicación': result['ubicacion'],
-               'Especie': cnn['especie'] if cnn else 'Pendiente',
-               'Detección aegypti': cnn['aegypti_detectado'] if cnn else None,
+               'Imagen': cnn.get('imagen') if cnn else None,
+               'Mosquito identificado': cnn.get('categoria', cnn['especie']) if cnn else 'Pendiente',
+               'Aedes aegypti (0/1)': cnn['aegypti_detectado'] if cnn else None,
                'Casos en 4 semanas': rnn['total'] if rnn else None,
                'Recomendación': ann['accion'] if ann else 'Pendiente'}
     if rnn:
@@ -93,7 +98,7 @@ def mostrar_evaluacion(result, key='evaluacion'):
     if result.get('predicciones'):
         points = pd.DataFrame(result['predicciones'])
         if {'real', 'prediccion'}.issubset(points):
-            chart = alt.Chart(points).mark_circle(color=COLORES['evaluacion']).encode(
+            chart = alt.Chart(points).mark_circle(color=color_pagina('evaluacion')).encode(
                 x=alt.X('real:Q', title='Casos observados'), y=alt.Y('prediccion:Q', title='Casos previstos'),
                 tooltip=list(points.columns))
             st.altair_chart(chart.properties(height=240), width='stretch', key=key + result['id'] + '_puntos')

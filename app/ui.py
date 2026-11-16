@@ -10,10 +10,27 @@ COLORES = {'inicio': '#087F72', 'explorar': '#9B570A', 'prediccion': '#315BC7',
 AVISO = 'Herramienta de apoyo a la vigilancia; no diagnostica dengue en personas.'
 
 
-def estilo(pagina):
-    st.html(APP / 'assets' / 'styles.css')
-    st.html(f'<style>:root {{ --accent: {COLORES[pagina]}; }}</style>')
+def color_pagina(pagina):
+    oscuro = (st.context.theme.type or st.get_option('theme.base')) == 'dark'
+    colores = {'inicio': '#65d6c2', 'explorar': '#f0ba7b', 'prediccion': '#9cb7ff',
+               'evaluacion': '#cbaaf5'} if oscuro else COLORES
+    return colores[pagina]
 
+
+def estilo(pagina):
+    oscuro = (st.context.theme.type or st.get_option('theme.base')) == 'dark'
+    tokens = {
+        '--paper': '#111a16' if oscuro else '#f7f6f2',
+        '--surface': '#1b2922' if oscuro else '#ffffff',
+        '--ink': '#eef6f0' if oscuro else '#242727',
+        '--muted': '#bacbc0' if oscuro else '#526159',
+        '--line': '#52665a' if oscuro else '#b7c3bb',
+        '--hover': '#263e32' if oscuro else '#edf3ee',
+        '--accent': color_pagina(pagina),
+        '--button': COLORES[pagina],
+    }
+    st.html(APP / 'assets' / 'styles.css')
+    st.html('<style>:root {' + ';'.join(f'{k}:{v}' for k, v in tokens.items()) + '}</style>')
 
 
 def navegacion(pages, actual):
@@ -26,8 +43,8 @@ def navegacion(pages, actual):
                     st.page_link(page, label=page.title, icon=icon, width='stretch')
             if page.url_path == actual.url_path:
                 st.html(f'<style>.st-key-vectoria_nav_{index} [data-testid="stPageLink-NavLink"] {{'
-                        'background: var(--accent) !important; color: #fff !important; '
-                        'border-color: var(--accent) !important;}</style>')
+                        'background: var(--button) !important; color: #fff !important; '
+                        'border-color: var(--button) !important;}</style>')
 
 
 def cabecera(pagina, numero, titulo, descripcion):
@@ -72,4 +89,5 @@ def resumen_evaluacion(api):
                     number = values.get(metric)
                     st.metric(label, '—' if number is None else (f'{number:,.2f}' if slot == 'rnn' else f'{number:.2%}'))
                 st.caption(result['archivo_modelo'].split('/')[-1])
-                st.caption(f"{result['fecha'][:19]} UTC · {result['conjunto']}")
+                st.caption(f"{result.get('muestras', '—')} muestras · {result['fecha'][:19]} UTC")
+                st.caption(result['conjunto'])

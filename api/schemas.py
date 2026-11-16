@@ -29,7 +29,7 @@ class Modelo(Contrato):
     grupo: str = 'provincia'
     objetivo: str = 'casos_dengue'
     normalizacion: Literal['interna', 'dividir_255', 'ninguna'] = 'interna'
-    clase_deteccion: str = 'aegypti'
+    clase_deteccion: Literal['aegypti'] = 'aegypti'
 
     @model_validator(mode='after')
     def nombres_unicos(self):
@@ -106,5 +106,5 @@ class Evaluacion(Contrato):
     modelo: Slot
     revision: str
     conjunto: Literal['val', 'test'] = 'val'
-    limite: int = Field(default=20, ge=1, le=1000)
+    limite: int = Field(default=1000, ge=1, le=1000)
     ubicacion: str | None = None

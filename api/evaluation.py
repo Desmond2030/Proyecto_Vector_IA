@@ -52,7 +52,7 @@ def evaluar(request, models, errores=None):
             model.instancia.val_data = None
         metrics = report['metricas']
         details = {'matriz': report['matriz_confusion'].reset_index(),
-                   'por_clase': report['reporte_por_clase'].reset_index(), 'predicciones': report['predicciones']}
+                   'por_clase': report['reporte_por_clase'].reset_index()}
         source = f'Imágenes / {request.conjunto} / hasta {request.limite} por especie'
         count = len(images)
     elif request.modelo == 'ann':

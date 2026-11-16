@@ -118,7 +118,7 @@ class Model_Base(TabularDataProcessor):
             for col in col_one_hot:
 
                 dummies = pd.get_dummies(
-                    self._data[col].groupby(group_by, sort=False),
+                    self._data[col],
                     prefix=col,
                     dtype=np.int8
                     )
@@ -147,19 +147,82 @@ class Model_Base(TabularDataProcessor):
 
 
         x_scaler = MinMaxScaler()
-
-        self.x_train = x_scaler.fit_transform(self.x_train.select_dtypes(include='number'))
-        self.x_val = x_scaler.transform(self.x_val.select_dtypes(include='number'))
-        
         y_scaler = MinMaxScaler()
+        
 
-        self.y_train = y_scaler.fit_transform(self.y_train.select_dtypes(include='number'))
-        self.y_val = y_scaler.transform(self.y_val.select_dtypes(include='number'))
+        if group_by:
+            
+            ventanas_x_train, ventanas_y_train, ventanas_x_val, ventanas_y_val = [], [], [], []
+            
+            for filtro, grupo in self._data.groupby(group_by, sort=False):
+                grupo = grupo.sort_index()
+
+                if len(grupo) < tamaño_ventana + horizonte:
+                    raise ValueError(
+                        f"{filtro}: faltan semanas para generar una ventana."
+                    )
+
+                # Exigir una observación por semana, sin duplicados ni saltos.
+                diferencias = grupo.index.to_series().diff().iloc[1:]
+                if not diferencias.eq(pd.Timedelta(days=7)).all():
+                    raise ValueError(
+                        f"{filtro}: hay semanas duplicadas o discontinuas."
+                    )
+
+
+            
+                # Escalado entradas
+                scaled_x_train = x_scaler.fit_transform(self.x_train.select_dtypes(include='number'))
+                scaled_x_val = x_scaler.transform(self.x_val.select_dtypes(include='number'))
+                
+
+                # Escalado salidas
+                scaled_y_train = y_scaler.fit_transform(self.y_train.select_dtypes(include='number'))
+                scaled_y_val = y_scaler.transform(self.y_val.select_dtypes(include='number'))
+                
+                
+                
+                # Ventanas de entrenamineto
+                
+                x_train, y_train = self.generar_ventanas_dengue(scaled_x_train, scaled_y_train, tamaño_ventana=tamaño_ventana, horizonte=horizonte)
+                
+                ventanas_x_train.append(x_train)
+                ventanas_y_train.append(y_train)
+                
+                # Ventanas de entrenamineto
+                
+                x_val, y_val = self.generar_ventanas_dengue(scaled_x_val, scaled_y_val, tamaño_ventana=tamaño_ventana, horizonte=horizonte)
+                
+                ventanas_x_val.append(x_val)
+                ventanas_y_val.append(y_val)
+            
+            self.x_train = np.concatenate(ventanas_x_train, axis = 0)
+            self.x_val = np.concatenate(ventanas_x_val, axis = 0)
+            self.y_train = np.concatenate(ventanas_y_train, axis = 0)
+            self.y_val = np.concatenate(ventanas_y_val, axis = 0)
+            
+                
+        else:
         
-        
-        self.x_train, self.y_train = self.generar_ventanas_dengue(self.x_train, self.y_train, tamaño_ventana=tamaño_ventana, horizonte=horizonte)
-        
-        self.x_val, self.y_val = self.generar_ventanas_dengue(self.x_val, self.y_val, tamaño_ventana=tamaño_ventana, horizonte=horizonte)
+            # Escalado entradas
+            scaled_x_train = x_scaler.fit_transform(self.x_train.select_dtypes(include='number'))
+            scaled_x_val = x_scaler.transform(self.x_val.select_dtypes(include='number'))
+            
+
+            # Escalado salidas
+            scaled_y_train = y_scaler.fit_transform(self.y_train.select_dtypes(include='number'))
+            scaled_y_val = y_scaler.transform(self.y_val.select_dtypes(include='number'))
+            
+            
+            
+            # Ventanas de entrenamineto
+            self.x_train, self.y_train = self.generar_ventanas_dengue(scaled_x_train, scaled_y_train, tamaño_ventana=tamaño_ventana, horizonte=horizonte)
+            
+
+            # Ventanas de entrenamineto
+            self.x_val, self.y_val = self.generar_ventanas_dengue(scaled_x_val, scaled_y_val, tamaño_ventana=tamaño_ventana, horizonte=horizonte)
+            
+
         
         instance_name = type(self).__name__.strip('\'')
         
@@ -364,14 +427,15 @@ class Simple_RNN_Model(Model_Base):
             fun_act = keras.layers.LeakyReLU(negative_slope=leakyrelu_negative_slope)
           
         
-        while capas_ocultas > 1:
+        for _ in range(capas_ocultas):
    
             self._model.add(layers.SimpleRNN(unidades, activation=fun_act, return_sequences=True))
+            
+            self._model.add(layers.Dropout(dropout))
             
             unidades = int(unidades * secuencia)
             if unidades < 1 or isinstance(unidades, float):
                 raise ValueError("La reducción dejó menos de una unidad o es decimal.")
-            capas_ocultas -= 1
             
         self._model.add(layers.SimpleRNN(unidades, activation=fun_act, return_sequences=False))
         
@@ -415,14 +479,16 @@ class GRU_RNN_Model(Model_Base):
             fun_act = keras.layers.LeakyReLU(negative_slope=leakyrelu_negative_slope)
           
         
-        while capas_ocultas > 1:
+        for _ in range(capas_ocultas):
    
             self._model.add(layers.GRU(unidades, activation=fun_act, return_sequences=True))
+            
+            self._model.add(layers.Dropout(dropout))
             
             unidades = int(unidades * secuencia)
             if unidades < 1 or isinstance(unidades, float):
                 raise ValueError("La reducción dejó menos de una unidad o es decimal.")
-            capas_ocultas -= 1
+            
             
         self._model.add(layers.GRU(unidades, activation=fun_act, return_sequences=False))
         

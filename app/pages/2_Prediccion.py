@@ -51,7 +51,7 @@ with st.container(border=True):
             a, b = st.columns(2)
             with a:
                 updated['cnn']['clases'] = [s.strip() for s in st.text_input('Clases CNN, en orden de salida', ', '.join(config['cnn']['clases'])).split(',') if s.strip()]
-                updated['cnn']['clase_deteccion'] = st.text_input('Clase de detección', config['cnn']['clase_deteccion'])
+                st.caption('La entrada de detección para ANN es fija: Aedes aegypti = 1; cualquier otra categoría = 0.')
                 normalizations = ['interna', 'dividir_255', 'ninguna']
                 updated['cnn']['normalizacion'] = st.selectbox('Normalización CNN', normalizations, index=normalizations.index(config['cnn']['normalizacion']))
                 updated['ann']['clases'] = [s.strip() for s in st.text_input('Clases ANN, en orden de salida', ', '.join(config['ann']['clases'])).split(',') if s.strip()]
@@ -113,7 +113,7 @@ with context_col:
         with b:
             temp_max = st.number_input('Temperatura máxima · °C', value=None)
             temp_min = st.number_input('Temperatura mínima · °C', value=None)
-            st.caption('La detección y los casos previstos se incorporan automáticamente desde CNN y RNN.')
+            st.caption('ANN recibe Aedes aegypti: sí/no, más el total previsto por RNN y estos cinco valores. El nombre de la imagen y las otras categorías quedan solo en el resultado CNN.')
 
 context = dict(casos_umbral_endemico=threshold, lluvia_14d_mm=rain, temp_max=temp_max, temp_min=temp_min, humedad=humidity)
 request = {'imagen': image, 'fecha': reference.isoformat(), 'ubicacion': location, 'contexto': context, 'revision': revision}

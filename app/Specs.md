@@ -29,3 +29,7 @@ Los campos manuales son umbral endémico de cuatro semanas, lluvia de 14 días, 
 Inicio presenta accuracy y F1 macro para clasificación y MAE/RMSE en casos para pronóstico. Sin evaluación correspondiente se muestra un estado vacío. Los valores no están escritos en la interfaz: proceden de api/evaluaciones.json y sobreviven al reinicio.
 
 Evaluación informa muestra y partición utilizada. Consultar una evaluación antigua no cambia el resumen del Inicio. No hay tests ni entrenamiento desde la app.
+
+Las métricas iniciales se guardan en api/evaluaciones.json junto con la identidad del modelo, el conjunto, su tamaño y la fecha. El archivo se incluye en el proyecto y se actualiza después de cada evaluación. No se introducen porcentajes a partir de nombres de archivos ni de metas del proyecto.
+
+Los colores de texto, fondo y tarjetas se adaptan al tema claro u oscuro activo. El resultado CNN muestra imagen y categoría; únicamente Aedes aegypti activa la entrada binaria de ANN. RNN muestra cuatro semanas y su suma se combina con el clima para la recomendación multiclase.
